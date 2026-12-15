@@ -54,19 +54,15 @@
       </a>
 
       <nav aria-label="Primary">
-        <span role="button" tabindex="0" data-action="arenas">ARENAS</span>
-        <span role="button" tabindex="0" data-action="briefing">BRIEFING</span>
-        <span role="button" tabindex="0" data-action="intel">INTEL</span>
-        <span role="button" tabindex="0" data-action="desk">DESK</span>
-        <span role="button" tabindex="0" data-action="verify">VERIFY</span>
+        <span role="button" tabindex="0" data-action="arenas">COMPETITIONS</span>
+        <span role="button" tabindex="0" data-action="about">ABOUT</span>
+        <span role="button" tabindex="0" data-action="intel">FAQ</span>
+        <span role="button" tabindex="0" data-action="desk">CONTACT</span>
       </nav>
 
       <div class="header-end">
         <button type="button" id="headerRegisterBtn" class="glass cta-pill" aria-label="Register Team">
           <span>REGISTER</span>
-        </button>
-        <button type="button" id="menuBtn" class="menu glass-icon" aria-label="Open Mission Command Index">
-          <i></i><i></i><i></i><i></i>
         </button>
       </div>
     </header>
@@ -85,13 +81,13 @@
 
     <!-- Right Outer Gutter Floating Glass Orbs -->
     <div class="socials" aria-label="Mission Quick Links">
-      <a class="glass social" href="https://www.google.com/maps/place/ADITYA+DEGREE+COLLEGE/@16.9624068,82.2430673,18.44z/data=!4m6!3m5!1s0x3a3828103ffffff9:0xc94d4ef9ef63f902!8m2!3d16.9623666!4d82.2441442!16s%2Fg%2F1tfjczc_?entry=ttu" target="_blank" rel="noopener noreferrer" title="Venue: Aditya Degree College, Kakinada" aria-label="Venue on Google Maps">
+      <a class="glass social" href="https://www.google.com/maps/place/ADITYA+DEGREE+COLLEGE/@16.9624068,82.2430673,18.44z/data=!4m6!3m5!1s0x3a3828103ffffff9:0xc94d4ef9ef63f902!8m2!3d16.9623666!4d82.2441442!16s%2Fg%2F1tfjczc_?entry=ttu" target="_blank" rel="noopener noreferrer" data-label="EVENT LOCATION" aria-label="Event Location">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10z" />
           <circle cx="12" cy="11" r="2.2" />
         </svg>
       </a>
-      <a class="glass social" href="./assets/rulebook.pdf" target="_blank" rel="noopener noreferrer" title="Official Rulebook PDF" aria-label="Official Rulebook PDF">
+      <a class="glass social" href="./assets/guidelines.pdf" target="_blank" rel="noopener noreferrer" data-label="SCHEDULE & GUIDELINES" aria-label="Schedule & Guidelines PDF">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z" />
           <path d="M14 2v5h5M9 13h6M9 17h4" />
@@ -202,7 +198,7 @@
           </button>
           <button type="button" class="cmd-tile" data-action="intel">
             <span class="cmd-no">03 /</span>
-            <strong>Pit-Lane Intel &amp; FAQ</strong>
+            <strong>Event Logistics &amp; FAQ</strong>
             <small>Eligibility, Power, Payouts &amp; Rulebook</small>
           </button>
           <button type="button" class="cmd-tile" data-action="desk">
@@ -210,11 +206,11 @@
             <strong>Comms Control Desk</strong>
             <small>Organizing Committee &amp; Direct Query</small>
           </button>
-          <button type="button" class="cmd-tile" data-action="verify">
+          <a class="cmd-tile" href="./assets/guidelines.pdf" target="_blank" rel="noopener noreferrer">
             <span class="cmd-no">05 /</span>
-            <strong>Gate Pass Verify</strong>
-            <small>Check Official A27-XXXX Team Pass</small>
-          </button>
+            <strong>Schedule &amp; Guidelines</strong>
+            <small>Event Schedule &amp; Official Guidelines PDF</small>
+          </a>
           <button type="button" class="cmd-tile highlight" data-action="register">
             <span class="cmd-no">06 /</span>
             <strong>Register Squad</strong>
@@ -270,7 +266,7 @@
           <div class="hud-card timeline-slot">
             <span class="hud-no">07:30 AM – 10:00 AM</span>
             <strong>Gate Check-In &amp; Pit Allocation</strong>
-            <small>QR pass scan, college ID verification, 230V AC pit-lane setup</small>
+            <small>Pass check-in, college ID verification &amp; track practice (07:30 AM – 08:30 AM)</small>
           </div>
           <div class="hud-card timeline-slot">
             <span class="hud-no">08:30 AM – 10:30 AM</span>
@@ -317,20 +313,19 @@
     </div>
   </div>
 
-  <!-- 4. Dedicated Pit-Lane Intel & FAQ Modal (INTEL) -->
+  <!-- 4. Dedicated Event Logistics & FAQ Modal (INTEL) -->
   <div class="hud-backdrop" id="intelBackdrop" hidden>
     <div class="hud-modal hud-wide" role="dialog" aria-modal="true" aria-labelledby="intelModalTitle">
       <div class="hud-modal-head">
         <div>
-          <p class="hud-kicker">PIT-LANE LOGISTICS &amp; FREQUENTLY ASKED QUESTIONS</p>
-          <h2 id="intelModalTitle">PIT-LANE INTEL &amp; FAQ</h2>
+          <p class="hud-kicker">MISSION AIRA A27 · PARTICIPANT GUIDE</p><h2 id="intelModalTitle">FREQUENTLY ASKED QUESTIONS</h2>
         </div>
         <button type="button" class="hud-close" data-close-modal aria-label="Close">×</button>
       </div>
       <div class="hud-modal-body">
-        <p class="hud-sublabel">PIT-LANE &amp; ACCOMMODATION LOGISTICS</p>
+        <p class="hud-sublabel">PRACTICE &amp; ACCOMMODATION LOGISTICS</p>
         <div class="info-strip-grid" style="margin-bottom: 18px;">
-          <div class="hud-card"><span>PIT POWER</span><strong>230V AC Strips &amp; Test Tracks (08:30 AM)</strong></div>
+          <div class="hud-card"><span>EVENT DAY HOSPITALITY</span><strong>Lunch &amp; Snacks Provided for All (Jan 23) · Track Practice 07:30–08:30 AM</strong></div>
           <div class="hud-card"><span>ACCOMMODATION</span><strong>₹250 / Day Incl. Meals on Arrival</strong></div>
           <div class="hud-card"><span>DEADLINE</span><strong>January 08, 2027 · 11:59 PM</strong></div>
           <div class="hud-card"><span>CHECK-IN</span><strong>07:30–10:00 AM · Valid College ID</strong></div>

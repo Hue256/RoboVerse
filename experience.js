@@ -37,7 +37,6 @@ const CATEGORIES = [
     fee: 800,
     cta: 'Register for Comet Chase',
     image: './assets/autonomous.png',
-    tag: 'Sensors · Vision · Zero Touch',
     prizes: [
       { place: '1st Place · Winner', amount: '₹1,00,000' },
       { place: '2nd Place · Runner-Up', amount: '₹50,000' },
@@ -101,7 +100,7 @@ const FAQS = [
   },
   {
     q: 'How and when are the ₹1,00,000 and ₹50,000 cash prizes awarded?',
-    a: 'Each category has its own independent prize pool of ₹1,00,000 for 1st Place and ₹50,000 for 2nd Place (₹3,00,000 total). Prizes, trophies, and winner certificates are awarded during the closing ceremony on January 23, 2027.',
+    a: 'Each category has its own independent prize pool of ₹1,00,000 for 1st Place and ₹50,000 for 2nd Place (₹3,00,000 total). Official participation certificates are provided to all participants, and prizes, trophies, and winner certificates are awarded during the closing ceremony on January 23, 2027.',
   },
   {
     q: 'What should we bring to the venue on January 23, 2027?',
@@ -109,7 +108,7 @@ const FAQS = [
   },
   {
     q: 'Will power outlets and practice arenas be available at Aditya Degree College, Kakinada?',
-    a: 'Yes. Dedicated pit tables with 230V AC power strips and calibrated test tracks/goals will be open from 08:30 AM for pre-match tuning and technical inspection.',
+    a: 'Yes. Practice runs on the arena tracks/goals are open from 07:30 AM to 08:30 AM on a first-come, first-served basis before matches begin.',
   },
 ];
 
@@ -118,7 +117,7 @@ const CONTACT_DIRECTORY = [
     group: 'Event Coordinators',
     entries: [
       { name: 'P. Dharma Teja', phone: '78422 49449' },
-      { name: 'J. N. Vaishnavi Rao', phone: '9494562154' },
+      { name: 'J.N.Vaishnavi Rao', phone: '9494562154' },
     ],
   },
   {
@@ -127,7 +126,6 @@ const CONTACT_DIRECTORY = [
       { name: 'N. Girish', phone: '93907 00498' },
       { name: 'N. Prahathi', phone: '9493365577' },
     ],
-    email: 'aira2027.adc@gmail.com',
   },
   {
     group: 'Event Coordinators (Faculty)',
@@ -135,7 +133,7 @@ const CONTACT_DIRECTORY = [
       { name: 'K. Akhila', phone: '7013078147' },
       { name: 'G. Veera Sai', phone: '7794925663' },
     ],
-  },
+  }
 ];
 
 /* =========================================================
@@ -833,23 +831,19 @@ const CONTACT_DIRECTORY = [
      ========================================================= */
   const chapters = [
     {
-      label: '01 / NATIONWIDE ROBOTICS CHAMPIONSHIP',
+      label: 'NATIONWIDE ROBOTICS CHAMPIONSHIP',
       short: '01 · Mission',
       title: ['AIRA A27'],
-      telemetry: ['ADITYA DEGREE COLLEGE · KAKINADA', 'JANUARY 23, 2027 · 07:30 AM IST', '₹3,00,000 TOTAL PRIZE POOL'],
+      telemetry: ['ADITYA DEGREE COLLEGE · KAKINADA · JAN 23, 2027 (07:30 AM)', 'REGISTRATION DEADLINE · JANUARY 08, 2027 (11:59 PM)', '2 COMPETITIONS · ₹3,00,000 TOTAL PRIZE POOL'],
       side: 'left',
       span: 460,
-      actions: [
-        { label: 'Explore Arenas', action: 'arenas' },
-        { label: 'Mission Briefing', action: 'briefing' },
-      ],
     },
     {
-      label: '02 / ARENA 01 · ZERO HUMAN TOUCH',
+      label: 'COMPETITION 01 · ZERO HUMAN TOUCH',
       short: '02 · Comet Chase',
       title: ['COMET', 'CHASE'],
       subtitleFirst: true,
-      telemetry: ['Autonomous Robotics', 'SENSORS · VISION · 30×30×30 CM · MAX 3 KG · 12V DC', '1ST ₹1,00,000 · 2ND ₹50,000'],
+      telemetry: ['Autonomous Robotics', '1ST ₹1,00,000 · 2ND ₹50,000'],
       side: 'low-right',
       span: 460,
       actions: [
@@ -858,11 +852,11 @@ const CONTACT_DIRECTORY = [
       ],
     },
     {
-      label: '03 / ARENA 02 · 2V2 KNOCKOUT',
+      label: 'COMPETITION 02 · 2V2 KNOCKOUT',
       short: '03 · Galactic Goal',
       title: ['GALACTIC', 'GOAL'],
       subtitleFirst: true,
-      telemetry: ['Robo Football', 'WIRELESS 2V2 · 25×25×25 CM · MAX 2.5 KG · 2×3 MIN', '1ST ₹1,00,000 · 2ND ₹50,000'],
+      telemetry: ['Robo Football', '1ST ₹1,00,000 · 2ND ₹50,000'],
       side: 'high-left',
       span: 460,
       actions: [
@@ -871,40 +865,28 @@ const CONTACT_DIRECTORY = [
       ],
     },
     {
-      label: '04 / PURPOSE & VISION',
-      short: '04 · Briefing',
-      title: ['BUILT BY', 'MAKERS'],
-      telemetry: ['BEYOND TEXTBOOK THEORY', 'SENSOR FUSION · RAPID FIELD DEBUGGING', 'SQUAD 3–4 MEMBERS · ₹800 / MEMBER'],
+      label: 'PURPOSE & VISION',
+      short: '04 · About',
+      title: ['BUILT BY MAKERS', 'PROVEN ON TRACK'],
+      telemetry: ['BEYOND TEXTBOOK THEORY · REAL ENGINEERING UNDER PRESSURE', 'TURN YOUR CODE, SENSORS & HARDWARE INTO ARENA-READY MACHINES', 'HOSTED BY DEPT. OF AI · ADITYA DEGREE COLLEGE · ADITYA ROBOVERSE'],
       side: 'right',
       span: 460,
-      actions: [
-        { label: 'Mission Briefing', action: 'briefing' },
-        { label: 'Pit-Lane Intel', action: 'intel' },
-      ],
     },
     {
-      label: '05 / PIT-LANE INTEL & PRIZE POOL',
-      short: '05 · Prize & Intel',
-      title: ['TWO ARENAS', 'ONE RULEBOOK'],
-      telemetry: ['230V AC PIT TABLES · TEST TRACKS 08:30 AM', 'DEADLINE JAN 08, 2027 · ACCOMMODATION ₹250 / DAY', ''],
-      side: 'center',
+      label: 'PARTICIPANT PERKS & LOGISTICS',
+      short: '05 · Perks & Stay',
+      title: ['PERKS', '& STAY'],
+      telemetry: ['₹3,00,000 TOTAL PRIZE POOL ACROSS BOTH ARENAS', 'BUILT FOR TEAMS FROM PRACTICE RUNS TO FINALS', ''],
+      side: 'left',
       span: 520,
-      actions: [
-        { label: 'Open FAQ & Intel', action: 'intel' },
-        { label: 'Contact Desk', action: 'desk' },
-      ],
     },
     {
-      label: '06 / FINAL LAUNCH SEQUENCE & COMMS',
+      label: 'COMPETITION CHECK-IN & CONTACT',
       short: '06 · Contact',
       title: ['YOUR BOT', 'OUR ARENA'],
-      telemetry: ['CHECK-IN 07:30–10:00 AM · ADITYA DEGREE COLLEGE, KAKINADA', 'INSTANT DIGITAL & QR TEAM PASS', ''],
+      telemetry: ['COMPETITION CHECK-IN 07:30–10:00 AM · ADITYA DEGREE COLLEGE, KAKINADA', '', ''],
       side: 'right',
       span: 520,
-      actions: [
-        { label: 'Open Contact Desk', action: 'desk' },
-        { label: 'Verify Gate Pass', action: 'verify' },
-      ],
     },
   ];
 
@@ -935,7 +917,8 @@ const CONTACT_DIRECTORY = [
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'chapter-dot' + (idx === 0 ? ' active' : '');
-    btn.title = entry.c.short;
+    
+    btn.dataset.label = entry.c.short;
     btn.setAttribute('aria-label', 'Warp to ' + entry.c.short);
     btn.addEventListener('click', () => warpToChapter(idx));
     chapterRail.appendChild(btn);
@@ -1002,16 +985,15 @@ const CONTACT_DIRECTORY = [
     if (slot === 4) {
       storyPanelExtra.innerHTML = `
         <div class="story-prize-grid">
-          <div class="story-prize-total"><span>Total Prize Pool</span><strong>₹3,00,000</strong></div>
           <article class="story-prize-card">
-            <small>Category 01 · Autonomous Robotics</small>
-            <strong>Comet Chase</strong>
-            <p>1st Place ₹1,00,000 · 2nd Place ₹50,000</p>
+            <small>What Every Team Gets</small>
+            <strong>Participant &amp; Event Perks</strong>
+            <p>Lunch &amp; snacks on Jan 23 for all participants, official participation certificates &amp; track practice from 07:30 AM – 08:30 AM on 23rd Jan 2027 (first-come, first-served).</p>
           </article>
           <article class="story-prize-card">
-            <small>Category 02 · Robo Football</small>
-            <strong>Galactic Goal</strong>
-            <p>1st Place ₹1,00,000 · 2nd Place ₹50,000</p>
+            <small>Outstation Hospitality</small>
+            <strong>Accommodation · ₹250 / Day</strong>
+            <p>₹250 per member / day including breakfast, lunch &amp; dinner (payable at the hospitality desk).</p>
           </article>
         </div>`;
       storyPanelExtra.hidden = false;
@@ -1025,7 +1007,7 @@ const CONTACT_DIRECTORY = [
               ${grp.email ? `<p>Email: <a href="mailto:${grp.email}">${grp.email}</a></p>` : ''}
             </article>
           `).join('')}
-        </div>`;
+        </div><p class="story-dir-email">Official Contact: <a href="mailto:aira2027.adc@gmail.com">aira2027.adc@gmail.com</a></p>`;
       storyPanelExtra.hidden = false;
     } else {
       storyPanelExtra.replaceChildren();
@@ -1048,9 +1030,11 @@ const CONTACT_DIRECTORY = [
       (1 - smooth(entry.holdSpan - FADE_SPAN, entry.holdSpan, phase));
     currentPlanetSection = slot;
     currentPlanetCycle = cycle;
+    const sectionPigmentScale = [1.0, 0.78, 1.0, 1.0, 1.0, 0.78]; // [01, 02, 03, 04, 05, 06]
+    const nextSlot = (slot + 1) % chapters.length;
     nebulaWeights.fill(0);
-    nebulaWeights[slot] = 1 - transition;
-    nebulaWeights[(slot + 1) % chapters.length] = transition;
+    nebulaWeights[slot] = (1 - transition) * (sectionPigmentScale[slot] ?? 1);
+    nebulaWeights[nextSlot] = transition * (sectionPigmentScale[nextSlot] ?? 1);
 
     if (slot !== lastActiveSlot) {
       lastActiveSlot = slot;
@@ -1163,8 +1147,8 @@ const CONTACT_DIRECTORY = [
         '02 / COMET CHASE SECTOR',
         '03 / GALACTIC GOAL ORBIT',
         '04 / MAKER NEBULA',
-        '05 / PRIZE & PIT-LANE',
-        '06 / COMMS & LAUNCH GATE',
+        '05 / PERKS & PRIZES',
+        '06 / CHECK-IN & CONTACT',
       ][currentPlanetSection];
     }
 
@@ -1731,18 +1715,18 @@ const CONTACT_DIRECTORY = [
       }
     });
   }
-  closeAllModals();
+  Object.values(backdrops).forEach(b => { if (b) b.hidden = true; }); document.body.style.overflow = '';
   function openModal(key) {
-    closeAllModals();
+    Object.values(backdrops).forEach(b => { if (b) b.hidden = true; }); document.body.style.overflow = '';
     if (backdrops[key]) backdrops[key].hidden = false;
   }
 
   document.querySelectorAll('[data-close-modal]').forEach(btn => btn.addEventListener('click', closeAllModals));
   Object.values(backdrops).forEach(b => {
     if (!b) return;
-    b.addEventListener('mousedown', e => { if (e.target === b) closeAllModals(); });
+    b.addEventListener('mousedown', e => { if (e.target === b) Object.values(backdrops).forEach(b => { if (b) b.hidden = true; }); document.body.style.overflow = ''; });
   });
-  addEventListener('keydown', e => { if (e.key === 'Escape') closeAllModals(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') Object.values(backdrops).forEach(b => { if (b) b.hidden = true; }); document.body.style.overflow = ''; });
 
   // Command Chapters List
   const cmdChapters = document.getElementById('cmdChapters');
@@ -1753,7 +1737,7 @@ const CONTACT_DIRECTORY = [
       b.className = 'cmd-chap-btn';
       b.textContent = name;
       b.addEventListener('click', () => {
-        closeAllModals();
+        Object.values(backdrops).forEach(b => { if (b) b.hidden = true; }); document.body.style.overflow = '';
         window.__astral.warpToChapter(idx);
       });
       cmdChapters.appendChild(b);
@@ -2164,10 +2148,11 @@ const CONTACT_DIRECTORY = [
 
   // Global Action Dispatcher (Nav, Orbs, Story Pills, Menu)
   window.__missionAction = (action, arg) => {
-    if (action === 'arenas') openModal('arenas');
+    if (action === 'arenas') { Object.values(backdrops).forEach(b => { if (b) b.hidden = true; }); document.body.style.overflow = ''; window.__astral?.warpToChapter(1); }
+    else if (action === 'about') { Object.values(backdrops).forEach(b => { if (b) b.hidden = true; }); document.body.style.overflow = ''; window.__astral?.warpToChapter(3); }
     else if (action === 'briefing') openModal('briefing');
     else if (action === 'intel') openModal('intel');
-    else if (action === 'desk') openModal('desk');
+    else if (action === 'desk') { Object.values(backdrops).forEach(b => { if (b) b.hidden = true; }); document.body.style.overflow = ''; window.__astral?.warpToChapter(5); }
     else if (action === 'verify') { openModal('verify'); }
     else if (action === 'register') { openRegistration(arg || ''); }
   };
@@ -2179,7 +2164,7 @@ const CONTACT_DIRECTORY = [
     });
   });
   document.getElementById('headerRegisterBtn').addEventListener('click', () => openRegistration());
-  document.getElementById('menuBtn').addEventListener('click', () => openModal('command'));
+  document.getElementById('menuBtn')?.addEventListener('click', () => openModal('command'));
   document.getElementById('mobileIndexBtn').addEventListener('click', () => openModal('command'));
 
   // Support ?verify=A27-XXXX deep link from scanned QR code
