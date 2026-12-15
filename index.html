@@ -84,14 +84,7 @@
     </div>
 
     <!-- Right Outer Gutter Floating Glass Orbs -->
-    <div class="socials" aria-label="Mission Quick Actions">
-      <button type="button" class="glass social" data-action="arenas" title="Arenas & Specs" aria-label="Arenas and Specs">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="9" />
-          <circle cx="12" cy="12" r="3" />
-          <path d="M12 3v3M12 18v3M3 12h3M18 12h3" />
-        </svg>
-      </button>
+    <div class="socials" aria-label="Mission Quick Links">
       <a class="glass social" href="https://www.google.com/maps/place/ADITYA+DEGREE+COLLEGE/@16.9624068,82.2430673,18.44z/data=!4m6!3m5!1s0x3a3828103ffffff9:0xc94d4ef9ef63f902!8m2!3d16.9623666!4d82.2441442!16s%2Fg%2F1tfjczc_?entry=ttu" target="_blank" rel="noopener noreferrer" title="Venue: Aditya Degree College, Kakinada" aria-label="Venue on Google Maps">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10z" />
@@ -104,12 +97,6 @@
           <path d="M14 2v5h5M9 13h6M9 17h4" />
         </svg>
       </a>
-      <button type="button" class="glass social" data-action="verify" title="Verify Team Pass" aria-label="Verify Team Pass">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 2l7 3v6c0 5-3.4 9.4-7 11-3.6-1.6-7-6-7-11V5l7-3z" />
-          <path d="M9 12l2 2 4-4" />
-        </svg>
-      </button>
     </div>
 
     <!-- Scroll-Driven Editorial Narrative Chapter -->
@@ -126,6 +113,7 @@
           <span id="telemetryNumeric">₹3,00,000 TOTAL PRIZE POOL</span>
         </div>
       </div>
+      <div class="story-panel-extra" id="storyPanelExtra" hidden></div>
       <div class="story-actions" id="storyActions"></div>
     </section>
 
@@ -205,7 +193,7 @@
           <button type="button" class="cmd-tile" data-action="arenas">
             <span class="cmd-no">01 /</span>
             <strong>Arenas &amp; Specs</strong>
-            <small>Autonomous Robotics · Robo Football</small>
+            <small>Comet Chase · Galactic Goal</small>
           </button>
           <button type="button" class="cmd-tile" data-action="briefing">
             <span class="cmd-no">02 /</span>
@@ -237,110 +225,158 @@
     </div>
   </div>
 
-  <!-- 2. Arenas & Mission Briefing Drawer -->
+  <!-- 2. Dedicated Arenas Modal (ARENAS) -->
   <div class="hud-backdrop" id="arenasBackdrop" hidden>
     <div class="hud-modal hud-wide" role="dialog" aria-modal="true" aria-labelledby="arenasModalTitle">
       <div class="hud-modal-head">
         <div>
           <p class="hud-kicker">DRAFT RULES V1.0 · ₹3,00,000 TOTAL PRIZE POOL</p>
-          <h2 id="arenasModalTitle">ARENAS &amp; MISSION BRIEFING</h2>
+          <h2 id="arenasModalTitle">COMPETITION ARENAS</h2>
         </div>
         <button type="button" class="hud-close" data-close-modal aria-label="Close">×</button>
       </div>
-      <div class="hud-tabs" role="tablist">
-        <button type="button" class="hud-tab active" data-arena-tab="arenas">01 · ARENAS &amp; SPECS</button>
-        <button type="button" class="hud-tab" data-arena-tab="briefing">02 · MISSION &amp; VENUE</button>
+      <div class="hud-modal-body">
+        <div class="arena-grid" id="arenaCards"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Dedicated Mission Briefing Modal (BRIEFING) -->
+  <div class="hud-backdrop" id="briefingBackdrop" hidden>
+    <div class="hud-modal hud-wide" role="dialog" aria-modal="true" aria-labelledby="briefingModalTitle">
+      <div class="hud-modal-head">
+        <div>
+          <p class="hud-kicker">JANUARY 23, 2027 · ADITYA DEGREE COLLEGE, KAKINADA</p>
+          <h2 id="briefingModalTitle">MISSION BRIEFING</h2>
+        </div>
+        <button type="button" class="hud-close" data-close-modal aria-label="Close">×</button>
       </div>
       <div class="hud-modal-body">
-        <div id="tabArenas" class="tab-panel active">
-          <div class="arena-grid" id="arenaCards"></div>
-        </div>
-        <div id="tabBriefing" class="tab-panel">
-          <div class="briefing-hero">
-            <img src="./assets/trophy.png" alt="Mission AIRA A27 Championship Trophy" class="briefing-trophy" />
-            <div>
-              <p class="hud-kicker">JANUARY 23, 2027 · ADITYA DEGREE COLLEGE, KAKINADA</p>
-              <h3>BUILT BY MAKERS. PROVEN ON TRACK.</h3>
-              <p>A single-day national championship uniting autonomous precision and 2v2 tactical robotics. Deadline to register: <strong>January 8, 2027 · 11:59 PM</strong>. Squad size: <strong>3–4 members</strong> (solo welcome in Autonomous).</p>
-              <div class="briefing-actions">
-                <a class="hud-btn-ghost" href="./assets/rulebook.pdf" target="_blank" rel="noopener noreferrer">Download Rulebook PDF ↗</a>
-                <a class="hud-btn-ghost" href="https://www.google.com/maps/place/ADITYA+DEGREE+COLLEGE/@16.9624068,82.2430673,18.44z/data=!4m6!3m5!1s0x3a3828103ffffff9:0xc94d4ef9ef63f902!8m2!3d16.9623666!4d82.2441442!16s%2Fg%2F1tfjczc_?entry=ttu" target="_blank" rel="noopener noreferrer">Open Venue in Google Maps ↗</a>
-              </div>
+        <div class="briefing-hero">
+          <img src="./assets/trophy.png" alt="Mission AIRA A27 Championship Trophy" class="briefing-trophy" />
+          <div>
+            <p class="hud-kicker">EVENT OVERVIEW · ADITYA ROBOVERSE 2K27</p>
+            <h3>BUILT BY MAKERS. PROVEN ON TRACK.</h3>
+            <p>A single-day nationwide inter-college robotics championship uniting autonomous precision (<strong>Comet Chase</strong>) and 2v2 tactical combat sports (<strong>Galactic Goal</strong>). Registration deadline: <strong>January 8, 2027 · 11:59 PM</strong>. Squad size: <strong>3–4 members</strong> (solo welcome in Comet Chase).</p>
+            <div class="briefing-actions">
+              <a class="hud-btn-primary" href="./assets/rulebook.pdf" target="_blank" rel="noopener noreferrer">Download Rulebook PDF ↗</a>
+              <a class="hud-btn-ghost" href="https://www.google.com/maps/place/ADITYA+DEGREE+COLLEGE/@16.9624068,82.2430673,18.44z/data=!4m6!3m5!1s0x3a3828103ffffff9:0xc94d4ef9ef63f902!8m2!3d16.9623666!4d82.2441442!16s%2Fg%2F1tfjczc_?entry=ttu" target="_blank" rel="noopener noreferrer">Open Venue in Google Maps ↗</a>
             </div>
           </div>
-          <div class="pillars-grid">
-            <article class="hud-card">
-              <span class="hud-no">01 /</span>
-              <h4>About the Arena</h4>
-              <p>MISSION AIRA A27 is a flagship nationwide inter-college robotics championship hosted by Aditya Degree College, Kakinada—bringing autonomous intelligence and high-speed robot combat sports under one roof.</p>
-            </article>
-            <article class="hud-card">
-              <span class="hud-no">02 /</span>
-              <h4>Our Purpose</h4>
-              <p>To move student engineering beyond textbook theory into real-world mechanical design, sensor fusion, and rapid field debugging—giving undergraduate innovators across India a high-stakes proving ground.</p>
-            </article>
-            <article class="hud-card">
-              <span class="hud-no">03 /</span>
-              <h4>Our Vision</h4>
-              <p>To establish Kakinada as a premier annual proving ground for grassroots robotics talent, cultivating a fearless builder community that turns college lab prototypes into industry-ready autonomous tech.</p>
-            </article>
+        </div>
+
+        <p class="hud-sublabel">JANUARY 23, 2027 · SCHEDULE TIMELINE</p>
+        <div class="timeline-grid">
+          <div class="hud-card timeline-slot">
+            <span class="hud-no">07:30 AM – 10:00 AM</span>
+            <strong>Gate Check-In &amp; Pit Allocation</strong>
+            <small>QR pass scan, college ID verification, 230V AC pit-lane setup</small>
           </div>
-          <div class="info-strip-grid">
-            <div class="hud-card"><span>VENUE</span><strong>Aditya Degree College, Kakinada</strong></div>
-            <div class="hud-card"><span>DATE</span><strong>January 23, 2027 · 07:30 AM</strong></div>
-            <div class="hud-card"><span>ELIGIBILITY</span><strong>Nationwide Engineering &amp; Degree</strong></div>
-            <div class="hud-card"><span>SQUAD SIZE</span><strong>3–4 Members / Team (₹800/member)</strong></div>
+          <div class="hud-card timeline-slot">
+            <span class="hud-no">08:30 AM – 10:30 AM</span>
+            <strong>Practice Tracks &amp; Bot Inspection</strong>
+            <small>Dimension, weight, voltage &amp; kill-switch compliance check</small>
           </div>
+          <div class="hud-card timeline-slot">
+            <span class="hud-no">10:30 AM – 01:00 PM</span>
+            <strong>Opening Briefing &amp; Qualifiers</strong>
+            <small>Comet Chase timed runs &amp; Galactic Goal 2v2 group rounds</small>
+          </div>
+          <div class="hud-card timeline-slot">
+            <span class="hud-no">02:00 PM – 05:00 PM</span>
+            <strong>Knockout Finals &amp; Awards</strong>
+            <small>Championship finals and ₹3,00,000 prize pool distribution</small>
+          </div>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="hud-card">
+            <span class="hud-no">01 /</span>
+            <h4>About the Arena</h4>
+            <p>MISSION AIRA A27 is hosted by the Dept. of Artificial Intelligence at Aditya Degree College, Kakinada—bringing autonomous intelligence and high-speed robo football under one roof.</p>
+          </article>
+          <article class="hud-card">
+            <span class="hud-no">02 /</span>
+            <h4>Eligibility</h4>
+            <p>Open to undergraduate and diploma students from recognized colleges and universities across India. Inter-college squads are welcome with valid physical college ID cards.</p>
+          </article>
+          <article class="hud-card">
+            <span class="hud-no">03 /</span>
+            <h4>Our Vision</h4>
+            <p>Move student engineering beyond textbook theory into real-world mechanical design, sensor fusion, and rapid field debugging in a national proving ground.</p>
+          </article>
+        </div>
+
+        <div class="info-strip-grid">
+          <div class="hud-card"><span>VENUE</span><strong>Aditya Degree College, Kakinada</strong></div>
+          <div class="hud-card"><span>LAUNCH</span><strong>January 23, 2027 · 07:30 AM IST</strong></div>
+          <div class="hud-card"><span>ELIGIBILITY</span><strong>Nationwide UG &amp; Diploma</strong></div>
+          <div class="hud-card"><span>ENTRY FEE</span><strong>₹800 / Member (3–4 Squad)</strong></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 3. Pit-Lane Intel (FAQ) & Comms Control Desk Drawer -->
+  <!-- 4. Dedicated Pit-Lane Intel & FAQ Modal (INTEL) -->
   <div class="hud-backdrop" id="intelBackdrop" hidden>
     <div class="hud-modal hud-wide" role="dialog" aria-modal="true" aria-labelledby="intelModalTitle">
       <div class="hud-modal-head">
         <div>
-          <p class="hud-kicker">PIT-LANE INTEL &amp; COMMS CHANNEL</p>
-          <h2 id="intelModalTitle">FAQ &amp; CONTROL DESK</h2>
+          <p class="hud-kicker">PIT-LANE LOGISTICS &amp; FREQUENTLY ASKED QUESTIONS</p>
+          <h2 id="intelModalTitle">PIT-LANE INTEL &amp; FAQ</h2>
         </div>
         <button type="button" class="hud-close" data-close-modal aria-label="Close">×</button>
       </div>
-      <div class="hud-tabs" role="tablist">
-        <button type="button" class="hud-tab active" data-intel-tab="faq">01 · FREQUENTLY ASKED</button>
-        <button type="button" class="hud-tab" data-intel-tab="desk">02 · REACH CONTROL DESK</button>
+      <div class="hud-modal-body">
+        <p class="hud-sublabel">PIT-LANE &amp; ACCOMMODATION LOGISTICS</p>
+        <div class="info-strip-grid" style="margin-bottom: 18px;">
+          <div class="hud-card"><span>PIT POWER</span><strong>230V AC Strips &amp; Test Tracks (08:30 AM)</strong></div>
+          <div class="hud-card"><span>ACCOMMODATION</span><strong>₹250 / Day Incl. Meals on Arrival</strong></div>
+          <div class="hud-card"><span>DEADLINE</span><strong>January 08, 2027 · 11:59 PM</strong></div>
+          <div class="hud-card"><span>CHECK-IN</span><strong>07:30–10:00 AM · Valid College ID</strong></div>
+        </div>
+        <p class="hud-sublabel">FREQUENTLY ASKED QUESTIONS</p>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Dedicated Comms Control Desk Modal (DESK) -->
+  <div class="hud-backdrop" id="deskBackdrop" hidden>
+    <div class="hud-modal hud-wide" role="dialog" aria-modal="true" aria-labelledby="deskModalTitle">
+      <div class="hud-modal-head">
+        <div>
+          <p class="hud-kicker">CONTACT US &amp; COORDINATOR DIRECTORY</p>
+          <h2 id="deskModalTitle">COMMS CONTROL DESK</h2>
+        </div>
+        <button type="button" class="hud-close" data-close-modal aria-label="Close">×</button>
       </div>
       <div class="hud-modal-body">
-        <div id="tabFaq" class="tab-panel active">
-          <div class="faq-list" id="faqList"></div>
-        </div>
-        <div id="tabDesk" class="tab-panel">
-          <div class="desk-grid">
-            <div class="desk-channels" id="deskChannels"></div>
-            <form id="contactForm" class="hud-card desk-form" novalidate>
-              <div class="form-row-2">
-                <label>Your Name *<input type="text" name="name" required placeholder="Your name" /></label>
-                <label>Email Address *<input type="email" name="email" required placeholder="lead@college.edu" /></label>
-              </div>
-              <div class="form-row-2">
-                <label>College / Institution<input type="text" name="college" placeholder="e.g. Aditya Degree College" /></label>
-                <label>Topic
-                  <select name="topic">
-                    <option value="General / Rulebook">General / Rulebook</option>
-                    <option value="Autonomous Robotics">Autonomous Robotics</option>
-                    <option value="Robo Football">Robo Football</option>
-                    <option value="Payment / UTR Help">Payment / UTR Help</option>
-                    <option value="Sponsorship / Media">Sponsorship / Media</option>
-                  </select>
-                </label>
-              </div>
-              <label>Message *<textarea name="message" rows="4" required placeholder="Ask about bot specs, arena dimensions, reporting times, or accommodation..."></textarea></label>
-              <div class="desk-form-foot">
-                <span id="contactStatus">AVG. RESPONSE TIME · &lt; 24 HRS</span>
-                <button type="submit" class="hud-btn-primary">Send Message →</button>
-              </div>
-            </form>
-          </div>
+        <div class="desk-grid">
+          <div class="desk-channels" id="deskChannels"></div>
+          <form id="contactForm" class="hud-card desk-form" novalidate>
+            <div class="form-row-2">
+              <label>Your Name *<input type="text" name="name" required placeholder="Your name" /></label>
+              <label>Email Address *<input type="email" name="email" required placeholder="lead@college.edu" /></label>
+            </div>
+            <div class="form-row-2">
+              <label>College / Institution<input type="text" name="college" placeholder="e.g. Aditya Degree College" /></label>
+              <label>Topic
+                <select name="topic">
+                  <option value="General / Rulebook">General / Rulebook</option>
+                  <option value="Comet Chase (Autonomous Robotics)">Comet Chase (Autonomous Robotics)</option>
+                  <option value="Galactic Goal (Robo Football)">Galactic Goal (Robo Football)</option>
+                  <option value="Payment / UTR Help">Payment / UTR Help</option>
+                  <option value="Sponsorship / Media">Sponsorship / Media</option>
+                </select>
+              </label>
+            </div>
+            <label>Message *<textarea name="message" rows="4" required placeholder="Ask about bot specs, arena dimensions, reporting times, or accommodation..."></textarea></label>
+            <div class="desk-form-foot">
+              <span id="contactStatus">AVG. RESPONSE TIME · &lt; 24 HRS</span>
+              <button type="submit" class="hud-btn-primary">Send Message →</button>
+            </div>
+          </form>
         </div>
       </div>
     </div>
@@ -392,9 +428,17 @@
         <form id="verifyForm" class="verify-search">
           <input type="text" id="verifyInput" placeholder="Enter Registration ID (e.g. A27-1042)" required />
           <button type="submit" class="hud-btn-primary">Verify</button>
+          <button type="button" class="hud-btn-ghost" id="scanQrBtn">Scan QR</button>
         </form>
+        <div id="qrScanBox" class="qr-scan-box" hidden>
+          <video id="qrVideo" playsinline muted></video>
+          <div class="qr-scan-bar">
+            <span id="qrScanStatus">Point camera at Team Pass QR code…</span>
+            <button type="button" class="hud-btn-ghost" id="stopQrBtn">Stop Camera</button>
+          </div>
+        </div>
         <div id="verifyResult" class="verify-result">
-          <p class="hud-muted">Enter your `A27-XXXX` or `ARV27-XXXX` Team ID to verify official entry status.</p>
+          <p class="hud-muted">Enter your <code>A27-XXXX</code> Team ID or scan a pass QR code to verify official entry status.</p>
         </div>
       </div>
     </div>

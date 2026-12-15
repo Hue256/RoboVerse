@@ -2,21 +2,40 @@
 
 if (document.fonts) {
   document.fonts.load("700 64px 'Unbounded'").catch(() => {});
+  document.fonts.load("700 64px 'Gear8'").catch(() => {});
   document.fonts.load("400 14px 'JetBrains Mono'").catch(() => {});
 }
 
 /* =========================================================
-   RODOVERSE / MISSION AIRA A27 EVENT DATA
+   MISSION AIRA A27 EVENT DATA & LIVE COUNTDOWN
    ========================================================= */
 const EVENT_DATE = new Date('2027-01-23T07:30:00+05:30').getTime();
+
+(() => {
+  const countdownEl = document.getElementById('countdownReadout');
+  if (!countdownEl) return;
+  const pad = n => String(n).padStart(2, '0');
+  function updateCountdown() {
+    const diff = Math.max(0, EVENT_DATE - Date.now());
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff / 3600000) % 24);
+    const m = Math.floor((diff / 60000) % 60);
+    const s = Math.floor((diff / 1000) % 60);
+    countdownEl.textContent = `${pad(d)}D · ${pad(h)}H · ${pad(m)}M · ${pad(s)}S`;
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+})();
 
 const CATEGORIES = [
   {
     id: 'autonomous',
     no: '01',
-    name: 'Autonomous Robotics',
+    title: 'Comet Chase',
+    subtitle: 'Autonomous Robotics',
+    name: 'Comet Chase',
     fee: 800,
-    cta: 'Register for Autonomous',
+    cta: 'Register for Comet Chase',
     image: './assets/autonomous.png',
     tag: 'Sensors · Vision · Zero Touch',
     prizes: [
@@ -40,9 +59,11 @@ const CATEGORIES = [
   {
     id: 'robo_football',
     no: '02',
-    name: 'Robo Football',
+    title: 'Galactic Goal',
+    subtitle: 'Robo Football',
+    name: 'Galactic Goal',
     fee: 800,
-    cta: 'Register for Robo Football',
+    cta: 'Register for Galactic Goal',
     image: './assets/football.png',
     tag: '2v2 · Knockout · Golden Goal',
     prizes: [
@@ -72,10 +93,10 @@ const FAQS = [
   },
   {
     q: 'How many members can be on a single team?',
-    a: 'Each squad can have up to 4 members (1 Team Lead + up to 3 teammates). You can register with 3 members (1 Lead + 2 Members), and a solo builder is welcome in Autonomous Robotics.',
+    a: 'Each squad can have up to 4 members (1 Team Lead + up to 3 teammates). You can register with 3 members (1 Lead + 2 Members), and a solo builder is welcome in Comet Chase (Autonomous Robotics).',
   },
   {
-    q: 'Can the same team participate in both Autonomous Robotics and Robo Football?',
+    q: 'Can the same team participate in both Comet Chase and Galactic Goal?',
     a: 'Yes, provided you submit a separate registration and entry fee for each category and ensure your match schedules do not overlap during arena inspection.',
   },
   {
@@ -92,23 +113,28 @@ const FAQS = [
   },
 ];
 
-const CHANNELS = [
+const CONTACT_DIRECTORY = [
   {
-    label: 'Venue & Campus',
-    value: 'Aditya Degree College, Kakinada',
-    sub: 'Shanti Nagar, Kakinada, Andhra Pradesh 533003',
+    group: 'Event Coordinators',
+    entries: [
+      { name: 'P. Dharma Teja', phone: '78422 49449' },
+      { name: 'J. N. Vaishnavi Rao', phone: '9494562154' },
+    ],
   },
   {
-    label: 'Official Event Desk',
-    value: 'aira27@aditya.ac.in',
-    sub: 'Rulebook clarifications, bulk college entries & sponsorships',
-    copyable: 'aira27@aditya.ac.in',
+    group: 'Technical Support Team',
+    entries: [
+      { name: 'N. Girish', phone: '93907 00498' },
+      { name: 'N. Prahathi', phone: '9493365577' },
+    ],
+    email: 'aira2027.adc@gmail.com',
   },
   {
-    label: 'Student Coordinator Desk',
-    value: '+91 98480 27027',
-    sub: 'Mon – Sat · 09:30 AM to 06:00 PM IST',
-    copyable: '+91 98480 27027',
+    group: 'Event Coordinators (Faculty)',
+    entries: [
+      { name: 'K. Akhila', phone: '7013078147' },
+      { name: 'G. Veera Sai', phone: '7794925663' },
+    ],
   },
 ];
 
@@ -122,9 +148,12 @@ const CHANNELS = [
   const ctx = canvas.getContext('2d', { alpha: false }) || canvas.getContext('2d');
   if (!ctx) return;
 
-  const mobile = navigator.maxTouchPoints > 0 || matchMedia('(pointer:coarse), (max-width:720px)').matches;
+  const mobile = matchMedia('(max-width:720px)').matches ||
+    (matchMedia('(pointer:coarse)').matches && !matchMedia('(any-pointer:fine)').matches);
   const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const TAU = Math.PI * 2;
+  const STORY_TRAVEL_SCALE = 4;
+  const openingStoryPhase = 110 * STORY_TRAVEL_SCALE;
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   const wrap = (n, d) => ((n % d) + d) % d;
   const smooth = (a, b, x) => {
@@ -146,45 +175,48 @@ const CHANNELS = [
     try { return fn(); } finally { seed = saved; }
   }
 
-  // Procedural offscreen nebula sprites
-  const nebulaPalettes = [
-    ['rgba(76,29,149,', 'rgba(30,58,138,'],
-    ['rgba(49,46,129,', 'rgba(30,64,175,'],
-    ['rgba(67,56,202,', 'rgba(37,99,235,'],
-    ['rgba(91,33,182,', 'rgba(30,41,95,'],
-    ['rgba(55,48,163,', 'rgba(23,37,84,'],
+  // Per-section procedural nebula pigment sprites (01..06)
+  const sectionNebulaPalettes = [
+    ['rgba(8,145,178,', 'rgba(29,78,216,'],     // 01: Deep Cyan & Sapphire Blue
+    ['rgba(13,148,136,', 'rgba(6,182,212,'],    // 02: Teal & Emerald-Cyan
+    ['rgba(124,58,237,', 'rgba(79,70,229,'],    // 03: Violet & Electric Indigo
+    ['rgba(217,119,6,', 'rgba(245,158,11,'],    // 04: Warm Amber & Solar Gold
+    ['rgba(190,18,60,', 'rgba(162,28,175,'],    // 05: Crimson & Rose-Violet
+    ['rgba(56,189,248,', 'rgba(34,211,238,'],   // 06: Ice Blue & Electric Cyan
   ];
-  const clouds = nebulaPalettes.map((cols, idx) => {
-    const c = document.createElement('canvas');
-    c.width = c.height = 256;
-    const x = c.getContext('2d');
-    seeded(idx + 11, 0x4b1d, () => {
-      for (let i = 0; i < 6; i++) {
-        const px = 64 + rnd() * 128;
-        const py = 64 + rnd() * 128;
-        const r = 55 + rnd() * 75;
-        const g = x.createRadialGradient(px, py, 0, px, py, r);
-        const col = cols[i % 2];
-        g.addColorStop(0, col + '0.10)');
-        g.addColorStop(0.45, col + '0.04)');
-        g.addColorStop(1, col + '0)');
-        x.fillStyle = g;
-        x.fillRect(0, 0, 256, 256);
-      }
-    });
-    return c;
-  });
+  const cloudsPerSection = 4;
+  const sectionClouds = sectionNebulaPalettes.map((cols, secIdx) =>
+    Array.from({ length: cloudsPerSection }, (_, varIdx) => {
+      const c = document.createElement('canvas');
+      c.width = c.height = 256;
+      const x = c.getContext('2d');
+      seeded(secIdx * 17 + varIdx + 11, 0x4b1d, () => {
+        for (let i = 0; i < 6; i++) {
+          const px = 64 + rnd() * 128;
+          const py = 64 + rnd() * 128;
+          const r = 55 + rnd() * 75;
+          const g = x.createRadialGradient(px, py, 0, px, py, r);
+          const col = cols[i % 2];
+          g.addColorStop(0, col + '0.22)');
+          g.addColorStop(0.45, col + '0.09)');
+          g.addColorStop(1, col + '0)');
+          x.fillStyle = g;
+          x.fillRect(0, 0, 256, 256);
+        }
+      });
+      return c;
+    })
+  );
+  const nebulaWeights = [1, 0, 0, 0, 0, 0];
 
-  // Procedural equirectangular planet textures (512x256) + cloud layer
+  // 6 distinct procedural planets (1 world per section 01-06)
   const planetColors = [
-    { name: 'Terra Alpha', base: [42, 108, 175], mid: [72, 165, 224], high: [215, 232, 248], air: [105, 194, 255] },
-    { name: 'Jovian Core', base: [152, 108, 78], mid: [204, 158, 118], high: [240, 212, 178], air: [237, 194, 150] },
-    { name: 'Titanium Forge', base: [92, 98, 114], mid: [138, 148, 168], high: [195, 210, 232], air: [158, 198, 240] },
-    { name: 'Cryo Giant', base: [34, 72, 162], mid: [58, 132, 225], high: [155, 216, 255], air: [112, 185, 255] },
-    { name: 'Ares Sector', base: [138, 62, 42], mid: [196, 98, 60], high: [236, 158, 112], air: [240, 151, 105] },
-    { name: 'Auric Sphere', base: [168, 134, 72], mid: [218, 182, 112], high: [250, 228, 172], air: [250, 220, 160] },
-    { name: 'Ion World', base: [46, 132, 158], mid: [82, 192, 214], high: [178, 244, 252], air: [132, 224, 246] },
-    { name: 'Orbital Prime', base: [74, 88, 148], mid: [122, 142, 206], high: [205, 222, 255], air: [164, 196, 255] },
+    { name: 'Terra Alpha', base: [42, 108, 175], mid: [72, 165, 224], high: [215, 232, 248], air: [88, 198, 255] },
+    { name: 'Emerald Ion', base: [14, 98, 92], mid: [36, 172, 162], high: [165, 244, 238], air: [72, 226, 206] },
+    { name: 'Indigo Expanse', base: [58, 34, 132], mid: [116, 76, 214], high: [198, 178, 255], air: [158, 124, 255] },
+    { name: 'Auric Sphere', base: [148, 86, 24], mid: [216, 148, 52], high: [252, 224, 152], air: [248, 196, 102] },
+    { name: 'Crimson Forge', base: [128, 24, 58], mid: [194, 56, 104], high: [244, 152, 198], air: [238, 108, 168] },
+    { name: 'Cryo Cyan', base: [26, 84, 158], mid: [64, 168, 235], high: [204, 244, 255], air: [118, 224, 255] },
   ];
 
   function hash2(ix, iy, s) {
@@ -207,7 +239,7 @@ const CHANNELS = [
   const planetMaps = planetColors.map((pc, idx) => {
     const w = 256, h = 128;
     const data = new Uint8ClampedArray(w * h * 4);
-    const banded = idx === 1 || idx === 3 || idx === 6 || idx === 7;
+    const banded = idx === 1 || idx === 2 || idx === 5;
     for (let y = 0; y < h; y++) {
       const v = y / h;
       const lat = Math.sin(v * Math.PI);
@@ -277,10 +309,11 @@ const CHANNELS = [
   if (window.visualViewport) visualViewport.addEventListener('resize', resize);
   addEventListener('pageshow', resize);
 
-  const depth = 2800, cellSize = 700, planetHorizon = 5200;
+  const depth = 2800, cellSize = 700, planetHorizon = 2800;
+  const planetFadeDistance = 600;
   let stars = [], gas = [], objects = [];
   const cells = new Map(), planetCells = new Map();
-  let lastCell = null, lastPlanetCell = null;
+  let lastCell = null, lastPlanetCell = null, lastPlanetCycle = null;
 
   function makeCell(id) {
     return seeded(id, 714, () => {
@@ -304,31 +337,48 @@ const CHANNELS = [
         const z = z0 + rnd() * cellSize;
         star(normal() * 155, normal() * 135, z, 0.22 + rnd() * 0.68, Math.floor(rnd() * palette.length));
       }
-      for (let i = 0; i < (mobile ? 7 : 13); i++) {
+      for (let i = 0; i < (mobile ? 10 : 16); i++) {
         const z = z0 + rnd() * cellSize, side = i % 2 ? 1 : -1;
         gas.push({
           x: side * (200 + normal() * 90) + Math.sin(z * 0.004) * 72,
           y: Math.sin(z * 0.0026 + side) * 100 + normal() * 100,
           z, r: 240 + rnd() * 250, rot: (rnd() - 0.5) * 2.4,
-          tex: Math.floor(rnd() * clouds.length), a: 0.025 + rnd() * 0.03, phase: rnd() * TAU
+          tex: Math.floor(rnd() * cloudsPerSection), a: 0.032 + rnd() * 0.034, phase: rnd() * TAU
         });
       }
       return { stars, gas };
     });
   }
 
-  const planetColorBySection = [0, 3, 7, 6, 4, 2];
-  const planetPositionBySection = [[0.32, 0.02], [-0.32, -0.12], [0.32, 0.12], [-0.32, 0.02], [0.31, -0.14], [0.32, 0.02]];
-  let currentPlanetSection = 0, currentPlanetAlpha = 1;
-  function makePlanet(id) {
-    return seeded(id, 0x89af3, () => {
+  const planetColorBySection = [0, 1, 2, 3, 4, 5];
+  const planetPositionBySection = [
+    [0.24, 0.02],   // 01: Right (text Left)
+    [-0.24, -0.08], // 02: Left  (text Low-Right)
+    [0.24, 0.08],   // 03: Right (text High-Left)
+    [-0.24, 0.0],   // 04: Left  (text Right)
+    [0.24, -0.10],  // 05: Right (text Center)
+    [-0.24, 0.02],  // 06: Left  (text Right)
+  ];
+  let currentPlanetSection = 0, currentPlanetCycle = 0;
+  function makePlanet(id, cycle) {
+    const slot = wrap(id, planetColorBySection.length);
+    const section = storyTimeline[slot];
+    const sectionCenterTravel = cycle * storyCycle + section.start + section.holdSpan / 2;
+    const worldZ = sectionCenterTravel + planetHorizon - section.holdSpan / 2;
+    const mobileScaleX = (mobile && W < H) ? 0.62 : 1;
+    const [laneX, laneY] = planetPositionBySection[slot];
+    return seeded(slot + 1, 0x89af3, () => {
       return {
-        id, x: 0, y: 0, z: 0, r: 145,
-        color: planetColorBySection[wrap(id, planetColorBySection.length)],
-        spin: (rnd() < 0.5 ? -1 : 1) * (0.12 + rnd() * 0.10),
+        id: slot,
+        worldX: laneX * W * planetHorizon / (F * mobileScaleX),
+        worldY: laneY * H * planetHorizon / F,
+        worldZ,
+        r: 150,
+        color: planetColorBySection[slot],
+        spin: (slot % 2 === 0 ? 1 : -1) * (0.14 + rnd() * 0.08),
         phase: rnd() * TAU,
-        ringed: id !== 0 && rnd() < 0.45,
-        ringTilt: (rnd() - 0.5) * 0.65
+        ringed: slot === 2 || slot === 4,
+        ringTilt: slot === 2 ? -0.32 : 0.28
       };
     });
   }
@@ -348,19 +398,17 @@ const CHANNELS = [
       }
     }
     const p = currentPlanetSection;
-    if (p !== lastPlanetCell) {
+    const cycle = currentPlanetCycle;
+    if (p !== lastPlanetCell || cycle !== lastPlanetCycle) {
       lastPlanetCell = p;
+      lastPlanetCycle = cycle;
       planetCells.clear();
-      planetCells.set(p, makePlanet(p));
+      planetCells.set(p, makePlanet(p, cycle));
       objects = Array.from(planetCells.values());
     }
-    const z = travelPos + 1180;
     for (const o of objects) {
-      const [x, y] = planetPositionBySection[o.id];
-      o.x = x * W * z / F;
-      o.y = y * H * z / F;
-      o.z = z;
-      o.opacity = currentPlanetAlpha;
+      const dz = o.worldZ - travelPos;
+      o.opacity = smooth(planetHorizon, planetHorizon - planetFadeDistance, dz);
     }
   }
 
@@ -379,7 +427,6 @@ const CHANNELS = [
     );
   }
 
-  const openingStoryPhase = 100;
   let target = openingStoryPhase, travel = openingStoryPhase, storyTarget = openingStoryPhase, storyTravel = openingStoryPhase;
   let hover = 0, hoverTarget = 0, active = 0, activeTarget = 0;
   let mouseX = W / 2, mouseY = H / 2, mx = 0, my = 0, tx = 0, ty = 0;
@@ -387,7 +434,7 @@ const CHANNELS = [
 
   function move(delta) {
     if (isModalOpen()) return;
-    const nextTarget = Math.max(openingStoryPhase, target + delta);
+    const nextTarget = Math.max(openingStoryPhase, target + delta * STORY_TRAVEL_SCALE);
     const appliedDelta = nextTarget - target;
     target = nextTarget;
     storyTarget = Math.max(openingStoryPhase, storyTarget + appliedDelta);
@@ -579,8 +626,8 @@ const CHANNELS = [
       const cloudSpin = o.phase / TAU + time * o.spin * 1.65 / TAU + 0.17;
       const glow = planetColors[o.color].air;
       const cloudColor = o.color === 0 ? [245, 249, 255] : glow;
-      const cloudAmt = [0.38, 0.08, 0.02, 0.14, 0.05, 0.25, 0.12, 0.16][o.color];
-      const rimAmt = [0.34, 0.16, 0.08, 0.28, 0.18, 0.22, 0.28, 0.24][o.color];
+      const cloudAmt = [0.38, 0.14, 0.18, 0.24, 0.10, 0.16][o.color];
+      const rimAmt = [0.34, 0.28, 0.30, 0.24, 0.26, 0.30][o.color];
       for (const q of sphereData(n)) {
         const u = wrap(q.u + spin, 1);
         const v = clamp(q.v, 0, 0.99999);
@@ -596,21 +643,26 @@ const CHANNELS = [
       b.x.putImageData(b.im, 0, 0);
     }
 
+    const alpha = clamp(o.opacity ?? 1, 0, 1);
+    const [ar, ag, ab] = planetColors[o.color].air;
+
     // Subtle orbital HUD ring around selected worlds
     if (o.ringed && r > 14) {
       ctx.save();
+      ctx.globalAlpha = alpha;
       ctx.translate(p[0], p[1]);
       ctx.rotate(o.ringTilt);
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.26)';
-      ctx.lineWidth = Math.max(0.8, r * 0.025);
+      ctx.strokeStyle = `rgba(${ar}, ${ag}, ${ab}, 0.34)`;
+      ctx.lineWidth = Math.max(1.0, r * 0.03);
       ctx.beginPath();
       ctx.ellipse(0, 0, r * 1.55, r * 0.36, 0, 0, TAU);
       ctx.stroke();
       ctx.restore();
     }
 
-    ctx.globalAlpha = 1;
+    ctx.globalAlpha = alpha;
     ctx.drawImage(b.c, p[0] - r / 0.94, p[1] - r / 0.94, (r * 2) / 0.94, (r * 2) / 0.94);
+    ctx.globalAlpha = 1;
   }
 
   function starDepthLayer(draw, x, y, z, margin) {
@@ -651,17 +703,17 @@ const CHANNELS = [
   }
 
   function render(dt) {
+    camX = 38 * Math.sin(travel * 0.0044 / STORY_TRAVEL_SCALE) + 18 * Math.sin(travel * 0.0018 / STORY_TRAVEL_SCALE) + mx * 7;
+    camY = 19 * Math.sin(travel * 0.006 / STORY_TRAVEL_SCALE) - my * 5;
+    yaw = 0.07 * Math.cos(travel * 0.0044 / STORY_TRAVEL_SCALE) + mx * 0.036 - 0.07;
+    pitch = 0.045 * Math.sin(travel * 0.006 / STORY_TRAVEL_SCALE) + my * 0.035;
+
     syncWorld(travel);
     ctx.setTransform(D, 0, 0, D, 0, 0);
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'source-over';
     ctx.fillStyle = bgGradient;
     ctx.fillRect(0, 0, W, H);
-
-    camX = 38 * Math.sin(travel * 0.0044) + 18 * Math.sin(travel * 0.0018) + mx * 7;
-    camY = 19 * Math.sin(travel * 0.006) - my * 5;
-    yaw = 0.07 * Math.cos(travel * 0.0044) + mx * 0.036 - 0.07;
-    pitch = 0.045 * Math.sin(travel * 0.006) + my * 0.035;
 
     ctx.globalCompositeOperation = 'screen';
     const cloudDraw = [];
@@ -675,8 +727,11 @@ const CHANNELS = [
     cloudDraw.sort((a, b) => b[1][3] - a[1][3]);
     for (const [o, p, r, t] of cloudDraw) {
       const fade = smooth(30, 160, p[4]) * (1 - smooth(depth - 800, depth, p[4]));
-      const alpha = o.a * fade * (0.80 + 0.09 * Math.sin(t * 0.9));
-      drawSprite(clouds[o.tex], p, r, o.rot + 0.16 * Math.sin(t * 0.65), alpha);
+      const baseAlpha = o.a * 2.15 * fade * (0.82 + 0.09 * Math.sin(t * 0.9));
+      for (let s = 0; s < sectionClouds.length; s++) {
+        if (nebulaWeights[s] < 0.015) continue;
+        drawSprite(sectionClouds[s][o.tex % cloudsPerSection], p, r, o.rot + 0.16 * Math.sin(t * 0.65), baseAlpha * nebulaWeights[s]);
+      }
     }
 
     ctx.globalCompositeOperation = 'source-over';
@@ -684,9 +739,9 @@ const CHANNELS = [
     const draw = [];
     for (const o of planetBuffers.keys()) if (!objects.includes(o)) planetBuffers.delete(o);
     for (const o of objects) {
-      const p = project(o.x + Math.sin(time * 0.12 + o.phase) * 3, o.y + Math.cos(time * 0.15 + o.phase) * 3, o.z, planetHorizon);
+      const p = project(o.worldX, o.worldY, o.worldZ, planetHorizon);
       if (!p) continue;
-      const r = Math.min(H * 0.33, o.r * p[2]) * (1 - smooth(1000, planetHorizon, p[4]));
+      const r = Math.min(H * 0.33, o.r * p[2]);
       if (o.opacity <= 0.01) continue;
       if (r >= 0.35 && visible(p, r * 1.2)) draw.push([o, p, r]);
     }
@@ -778,39 +833,41 @@ const CHANNELS = [
      ========================================================= */
   const chapters = [
     {
-      label: 'NATIONWIDE ROBOTICS CHAMPIONSHIP',
+      label: '01 / NATIONWIDE ROBOTICS CHAMPIONSHIP',
       short: '01 · Mission',
       title: ['AIRA A27'],
       telemetry: ['ADITYA DEGREE COLLEGE · KAKINADA', 'JANUARY 23, 2027 · 07:30 AM IST', '₹3,00,000 TOTAL PRIZE POOL'],
       side: 'left',
-      hold: 540,
+      span: 460,
       actions: [
-        { label: 'Register Squad →', primary: true, action: 'register' },
         { label: 'Explore Arenas', action: 'arenas' },
+        { label: 'Mission Briefing', action: 'briefing' },
       ],
     },
     {
       label: '02 / ARENA 01 · ZERO HUMAN TOUCH',
-      short: '02 · Autonomous',
-      title: ['AUTONOMOUS', 'ROBOTICS'],
-      telemetry: ['SENSORS · VISION · ONBOARD COMPUTE', '30×30×30 CM · MAX 3 KG · 12V DC', '1ST ₹1,00,000 · 2ND ₹50,000'],
+      short: '02 · Comet Chase',
+      title: ['COMET', 'CHASE'],
+      subtitleFirst: true,
+      telemetry: ['Autonomous Robotics', 'SENSORS · VISION · 30×30×30 CM · MAX 3 KG · 12V DC', '1ST ₹1,00,000 · 2ND ₹50,000'],
       side: 'low-right',
-      hold: 560,
+      span: 460,
       actions: [
-        { label: 'Inspect Arena 01', action: 'arenas' },
-        { label: 'Register Autonomous →', primary: true, action: 'register', cat: 'autonomous' },
+        { label: 'Register Comet Chase →', primary: true, action: 'register', cat: 'autonomous' },
+        { label: 'Rulebook PDF ↗', href: './assets/rulebook.pdf' },
       ],
     },
     {
       label: '03 / ARENA 02 · 2V2 KNOCKOUT',
-      short: '03 · Football',
-      title: ['ROBO', 'FOOTBALL'],
-      telemetry: ['WIRELESS CONTROL · GOLDEN GOAL', '25×25×25 CM · MAX 2.5 KG · 2×3 MIN', '1ST ₹1,00,000 · 2ND ₹50,000'],
+      short: '03 · Galactic Goal',
+      title: ['GALACTIC', 'GOAL'],
+      subtitleFirst: true,
+      telemetry: ['Robo Football', 'WIRELESS 2V2 · 25×25×25 CM · MAX 2.5 KG · 2×3 MIN', '1ST ₹1,00,000 · 2ND ₹50,000'],
       side: 'high-left',
-      hold: 560,
+      span: 460,
       actions: [
-        { label: 'Inspect Arena 02', action: 'arenas' },
-        { label: 'Register Football →', primary: true, action: 'register', cat: 'robo_football' },
+        { label: 'Register Galactic Goal →', primary: true, action: 'register', cat: 'robo_football' },
+        { label: 'Rulebook PDF ↗', href: './assets/rulebook.pdf' },
       ],
     },
     {
@@ -819,33 +876,33 @@ const CHANNELS = [
       title: ['BUILT BY', 'MAKERS'],
       telemetry: ['BEYOND TEXTBOOK THEORY', 'SENSOR FUSION · RAPID FIELD DEBUGGING', 'SQUAD 3–4 MEMBERS · ₹800 / MEMBER'],
       side: 'right',
-      hold: 560,
+      span: 460,
       actions: [
         { label: 'Mission Briefing', action: 'briefing' },
-        { label: 'Rulebook PDF ↗', href: './assets/rulebook.pdf' },
+        { label: 'Pit-Lane Intel', action: 'intel' },
       ],
     },
     {
-      label: '05 / PIT-LANE INTEL',
-      short: '05 · Intel & FAQ',
+      label: '05 / PIT-LANE INTEL & PRIZE POOL',
+      short: '05 · Prize & Intel',
       title: ['TWO ARENAS', 'ONE RULEBOOK'],
-      telemetry: ['230V AC PIT TABLES · TEST TRACKS 08:30 AM', 'DEADLINE JAN 08, 2027 · 11:59 PM', 'ACCOMMODATION + MEALS ₹250 / DAY'],
+      telemetry: ['230V AC PIT TABLES · TEST TRACKS 08:30 AM', 'DEADLINE JAN 08, 2027 · ACCOMMODATION ₹250 / DAY', ''],
       side: 'center',
-      hold: 680,
+      span: 520,
       actions: [
         { label: 'Open FAQ & Intel', action: 'intel' },
         { label: 'Contact Desk', action: 'desk' },
       ],
     },
     {
-      label: '06 / FINAL LAUNCH SEQUENCE',
-      short: '06 · Launch',
+      label: '06 / FINAL LAUNCH SEQUENCE & COMMS',
+      short: '06 · Contact',
       title: ['YOUR BOT', 'OUR ARENA'],
-      telemetry: ['CHECK-IN 07:30–10:00 AM · KAKINADA', 'INSTANT DIGITAL & QR TEAM PASS', 'COMMS · +91 98480 27027'],
-      side: 'left',
-      hold: 580,
+      telemetry: ['CHECK-IN 07:30–10:00 AM · ADITYA DEGREE COLLEGE, KAKINADA', 'INSTANT DIGITAL & QR TEAM PASS', ''],
+      side: 'right',
+      span: 520,
       actions: [
-        { label: 'Register Squad Now →', primary: true, action: 'register' },
+        { label: 'Open Contact Desk', action: 'desk' },
         { label: 'Verify Gate Pass', action: 'verify' },
       ],
     },
@@ -856,22 +913,28 @@ const CHANNELS = [
   const storyTitle = document.getElementById('storyTitle');
   const storyLines = storyTitle.querySelectorAll('.story-line');
   const storyActions = document.getElementById('storyActions');
+  const storyPanelExtra = document.getElementById('storyPanelExtra');
   const chapterRail = document.getElementById('chapterRail');
 
+  const FADE_SPAN = 64 * STORY_TRAVEL_SCALE;
+  const SECTION_HOLD_EXTENSION = 72 * STORY_TRAVEL_SCALE;
+  const TRANSITION_BUFFER = 160 * STORY_TRAVEL_SCALE;
   const storyTimeline = chapters.reduce((list, c) => {
     const start = list.length ? list[list.length - 1].end : 0;
-    list.push({ start, end: start + (c.hold || 520) + 145, c });
+    const holdSpan = (c.span || 460) * STORY_TRAVEL_SCALE + SECTION_HOLD_EXTENSION;
+    const span = holdSpan + TRANSITION_BUFFER;
+    list.push({ start, end: start + span, holdSpan, span, c });
     return list;
   }, []);
   const storyCycle = storyTimeline[storyTimeline.length - 1].end;
 
-  let storyChapter = null, storyVisible = false, lastStoryAlpha = null, lastInteractive = false;
+  let storyChapter = null, lastActiveSlot = 0, storyVisible = false, lastStoryAlpha = null, lastInteractive = false;
 
   // Build Chapter Quick-Warp Rail
   const railDots = storyTimeline.map((entry, idx) => {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'chapter-dot';
+    btn.className = 'chapter-dot' + (idx === 0 ? ' active' : '');
     btn.title = entry.c.short;
     btn.setAttribute('aria-label', 'Warp to ' + entry.c.short);
     btn.addEventListener('click', () => warpToChapter(idx));
@@ -881,8 +944,13 @@ const CHANNELS = [
 
   function warpToChapter(slotIdx) {
     const cycle = Math.floor(storyTarget / storyCycle);
+    const currentLocal = wrap(storyTarget, storyCycle);
+    const foundCurrent = storyTimeline.findIndex(e => currentLocal < e.end);
+    const currentSlot = foundCurrent === -1 ? 0 : foundCurrent;
     const entry = storyTimeline[slotIdx];
-    const desired = cycle * storyCycle + entry.start + 180;
+    const targetCycle = (slotIdx === 0 && currentSlot === chapters.length - 1) ? cycle + 1 : cycle;
+    const desired = targetCycle * storyCycle + entry.start +
+      Math.min(110 * STORY_TRAVEL_SCALE, Math.floor(entry.holdSpan * 0.25));
     const delta = desired - storyTarget;
     storyTarget = Math.max(openingStoryPhase, desired);
     target = Math.max(openingStoryPhase, target + delta);
@@ -896,7 +964,8 @@ const CHANNELS = [
       const line = storyLines[row];
       line.textContent = '';
       line.setAttribute('aria-hidden', 'true');
-      for (const char of Array.from(c.title[row])) {
+      const text = c.title[row] || '';
+      for (const char of Array.from(text)) {
         if (char === ' ') {
           line.appendChild(document.createTextNode(' '));
           continue;
@@ -928,6 +997,42 @@ const CHANNELS = [
     }
   }
 
+  function buildStoryPanelExtra(slot) {
+    if (!storyPanelExtra) return;
+    if (slot === 4) {
+      storyPanelExtra.innerHTML = `
+        <div class="story-prize-grid">
+          <div class="story-prize-total"><span>Total Prize Pool</span><strong>₹3,00,000</strong></div>
+          <article class="story-prize-card">
+            <small>Category 01 · Autonomous Robotics</small>
+            <strong>Comet Chase</strong>
+            <p>1st Place ₹1,00,000 · 2nd Place ₹50,000</p>
+          </article>
+          <article class="story-prize-card">
+            <small>Category 02 · Robo Football</small>
+            <strong>Galactic Goal</strong>
+            <p>1st Place ₹1,00,000 · 2nd Place ₹50,000</p>
+          </article>
+        </div>`;
+      storyPanelExtra.hidden = false;
+    } else if (slot === 5) {
+      storyPanelExtra.innerHTML = `
+        <div class="story-dir-grid">
+          ${CONTACT_DIRECTORY.map(grp => `
+            <article class="story-dir-group">
+              <small>${grp.group}</small>
+              ${grp.entries.map(p => `<p>${p.name} – <a href="tel:${p.phone.replace(/\s+/g, '')}">${p.phone}</a></p>`).join('')}
+              ${grp.email ? `<p>Email: <a href="mailto:${grp.email}">${grp.email}</a></p>` : ''}
+            </article>
+          `).join('')}
+        </div>`;
+      storyPanelExtra.hidden = false;
+    } else {
+      storyPanelExtra.replaceChildren();
+      storyPanelExtra.hidden = true;
+    }
+  }
+
   function updateStory(sm) {
     storyTravel += (storyTarget - storyTravel) * sm;
     const cycle = Math.floor(storyTravel / storyCycle);
@@ -938,12 +1043,19 @@ const CHANNELS = [
     const entry = storyTimeline[slot];
     const idx = cycle * chapters.length + slot;
     const phase = local - entry.start;
-    const hold = entry.c.hold || 520;
-
-    let a = smooth(14, 85, phase) * (1 - smooth(hold, hold + 145, phase));
-    if (reduced) a = a > 0.15 ? 1 : 0;
+    const transition = smooth(entry.holdSpan, entry.span, phase);
+    const a = smooth(0, FADE_SPAN, phase) *
+      (1 - smooth(entry.holdSpan - FADE_SPAN, entry.holdSpan, phase));
     currentPlanetSection = slot;
-    currentPlanetAlpha = a;
+    currentPlanetCycle = cycle;
+    nebulaWeights.fill(0);
+    nebulaWeights[slot] = 1 - transition;
+    nebulaWeights[(slot + 1) % chapters.length] = transition;
+
+    if (slot !== lastActiveSlot) {
+      lastActiveSlot = slot;
+      railDots.forEach((d, k) => d.classList.toggle('active', k === slot));
+    }
 
     if (idx !== storyChapter) {
       storyChapter = idx;
@@ -961,7 +1073,10 @@ const CHANNELS = [
       }
       buildTitle(c);
       buildActions(c);
-      document.getElementById('telemetryPrimary').textContent = c.telemetry[0];
+      buildStoryPanelExtra(slot);
+      const primaryEl = document.getElementById('telemetryPrimary');
+      primaryEl.textContent = c.telemetry[0];
+      primaryEl.classList.toggle('is-subtitle', Boolean(c.subtitleFirst));
       document.getElementById('telemetrySecondary').textContent = c.telemetry[1];
       const numeric = document.getElementById('telemetryNumeric');
       if (slot === 0 && c.telemetry[2]) {
@@ -1022,6 +1137,7 @@ const CHANNELS = [
     if (!reduced && !isModalOpen() && now - lastInput > 2200 && hoverTarget === 0 && touch === null) {
       const drift = dt * (mobile ? 18 : 11);
       target += drift;
+      storyTarget += drift;
     }
 
     const old = travel;
@@ -1044,11 +1160,11 @@ const CHANNELS = [
       distanceEl.textContent = 'FLIGHT — +' + String(distance).padStart(5, '0') + ' AU';
       sectorEl.textContent = [
         '01 / LAUNCH SECTOR',
-        '02 / AUTONOMOUS SECTOR',
-        '03 / ROBO FOOTBALL ORBIT',
+        '02 / COMET CHASE SECTOR',
+        '03 / GALACTIC GOAL ORBIT',
         '04 / MAKER NEBULA',
-        '05 / PIT-LANE TELEMETRY',
-        '06 / CHECK-IN GATE',
+        '05 / PRIZE & PIT-LANE',
+        '06 / COMMS & LAUNCH GATE',
       ][currentPlanetSection];
     }
 
@@ -1304,7 +1420,6 @@ const CHANNELS = [
 
 // Magnetic Spring Pull
 (() => {
-  const fine = matchMedia('(any-hover: hover) and (any-pointer: fine)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const items = Array.from(
     document.querySelectorAll('.header-end .menu, #headerRegisterBtn, .social, #sound, nav > .scramble-item'),
@@ -1334,7 +1449,7 @@ const CHANNELS = [
   }
   function reset() { for (const q of items) { q.tx = q.ty = 0; } wake(); }
   function move(e) {
-    if (e.pointerType === 'touch' || !fine.matches || reduced.matches || document.querySelector('.hud-backdrop:not([hidden])')) {
+    if (e.pointerType === 'touch' || reduced.matches || document.querySelector('.hud-backdrop:not([hidden])')) {
       reset(); return;
     }
     let best = null, weight = 0, dx = 0, dy = 0;
@@ -1362,7 +1477,6 @@ const CHANNELS = [
 
 // Bounded Comet Cursor Trail
 (() => {
-  const fine = matchMedia('(any-hover: hover) and (any-pointer: fine)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const SIZE = 288, C = SIZE / 2, LIFE = 310, LENGTH = 126, MAX = 42, SPARK_MAX = 36;
   const layer = document.createElement('canvas');
@@ -1386,7 +1500,7 @@ const CHANNELS = [
     ctx.clearRect(0, 0, SIZE, SIZE);
   }
   function move(e) {
-    if (e.pointerType === 'touch' || !fine.matches || reduced.matches) { clear(); return; }
+    if (e.pointerType === 'touch' || reduced.matches) { clear(); return; }
     const now = performance.now(), x = e.clientX, y = e.clientY;
     if (!head || now - head.t > LIFE) { points = []; head = { x, y, t: now }; }
     else if (Math.hypot(x - head.x, y - head.y) > 0.25) {
@@ -1488,21 +1602,7 @@ const CHANNELS = [
    MISSION AIRA A27 — INTERACTIVE HUD DRAWERS & REGISTRATION
    ========================================================= */
 (() => {
-  // 1. Live Countdown Readout
-  const countdownEl = document.getElementById('countdownReadout');
-  function updateCountdown() {
-    const diff = Math.max(0, EVENT_DATE - Date.now());
-    const d = Math.floor(diff / 86400000);
-    const h = Math.floor((diff / 3600000) % 24);
-    const m = Math.floor((diff / 60000) % 60);
-    const s = Math.floor((diff / 1000) % 60);
-    const pad = n => String(n).padStart(2, '0');
-    countdownEl.textContent = `${pad(d)}D · ${pad(h)}H · ${pad(m)}M · ${pad(s)}S`;
-  }
-  updateCountdown();
-  setInterval(updateCountdown, 1000);
-
-  // 2. Compact Offline QR Code Matrix Generator (Byte Mode, Version 3, ECC-L)
+  // 1. Compact Offline QR Code Matrix Generator (Byte Mode, Version 3, ECC-L)
   function generateQrSvg(text) {
     const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
     let x = 1;
@@ -1613,12 +1713,17 @@ const CHANNELS = [
   const backdrops = {
     command: document.getElementById('commandBackdrop'),
     arenas: document.getElementById('arenasBackdrop'),
+    briefing: document.getElementById('briefingBackdrop'),
     intel: document.getElementById('intelBackdrop'),
+    desk: document.getElementById('deskBackdrop'),
     register: document.getElementById('registerBackdrop'),
     verify: document.getElementById('verifyBackdrop'),
   };
 
+  let stopQrScanner = () => {};
+
   function closeAllModals() {
+    stopQrScanner();
     Object.values(backdrops).forEach(b => {
       if (b) {
         b.hidden = true;
@@ -1629,18 +1734,19 @@ const CHANNELS = [
   closeAllModals();
   function openModal(key) {
     closeAllModals();
-    backdrops[key].hidden = false;
+    if (backdrops[key]) backdrops[key].hidden = false;
   }
 
   document.querySelectorAll('[data-close-modal]').forEach(btn => btn.addEventListener('click', closeAllModals));
   Object.values(backdrops).forEach(b => {
+    if (!b) return;
     b.addEventListener('mousedown', e => { if (e.target === b) closeAllModals(); });
   });
   addEventListener('keydown', e => { if (e.key === 'Escape') closeAllModals(); });
 
   // Command Chapters List
   const cmdChapters = document.getElementById('cmdChapters');
-  if (window.__astral) {
+  if (window.__astral && cmdChapters) {
     window.__astral.chapters.forEach((name, idx) => {
       const b = document.createElement('button');
       b.type = 'button';
@@ -1654,18 +1760,21 @@ const CHANNELS = [
     });
   }
 
-  // Arenas Render
+  // Arenas Render (Comet Chase & Galactic Goal)
   const arenaCards = document.getElementById('arenaCards');
   arenaCards.innerHTML = CATEGORIES.map(c => `
     <article class="arena-card">
       <div class="arena-media">
-        <img src="${c.image}" alt="${c.name}" />
+        <img src="${c.image}" alt="${c.title} — ${c.subtitle}" />
         <span class="arena-tag">${c.tag}</span>
         <span class="arena-no">${c.no}<span>/</span></span>
       </div>
       <div class="arena-body">
         <div class="arena-head">
-          <h3>${c.name}</h3>
+          <div>
+            <h3>${c.title}</h3>
+            <p class="arena-subtitle">${c.subtitle}</p>
+          </div>
           <div class="arena-fee"><strong>₹${c.fee}</strong><small>per member</small></div>
         </div>
         <div class="arena-prizes">
@@ -1677,7 +1786,10 @@ const CHANNELS = [
         <ol class="arena-rules">
           ${c.rules.map((r, i) => `<li><span>R0${i + 1}</span>${r}</li>`).join('')}
         </ol>
-        <button type="button" class="hud-btn-primary" data-reg-cat="${c.id}">${c.cta} →</button>
+        <div class="arena-card-actions">
+          <button type="button" class="hud-btn-primary" data-reg-cat="${c.id}">${c.cta} →</button>
+          <a class="hud-btn-ghost" href="./assets/rulebook.pdf" target="_blank" rel="noopener noreferrer">Rulebook PDF ↗</a>
+        </div>
       </div>
     </article>
   `).join('');
@@ -1685,21 +1797,6 @@ const CHANNELS = [
   arenaCards.querySelectorAll('[data-reg-cat]').forEach(btn => {
     btn.addEventListener('click', () => openRegistration(btn.dataset.regCat));
   });
-
-  // Tab Switchers
-  function switchArenaTab(tab) {
-    document.querySelectorAll('[data-arena-tab]').forEach(t => t.classList.toggle('active', t.dataset.arenaTab === tab));
-    document.getElementById('tabArenas').classList.toggle('active', tab === 'arenas');
-    document.getElementById('tabBriefing').classList.toggle('active', tab === 'briefing');
-  }
-  document.querySelectorAll('[data-arena-tab]').forEach(t => t.addEventListener('click', () => switchArenaTab(t.dataset.arenaTab)));
-
-  function switchIntelTab(tab) {
-    document.querySelectorAll('[data-intel-tab]').forEach(t => t.classList.toggle('active', t.dataset.intelTab === tab));
-    document.getElementById('tabFaq').classList.toggle('active', tab === 'faq');
-    document.getElementById('tabDesk').classList.toggle('active', tab === 'desk');
-  }
-  document.querySelectorAll('[data-intel-tab]').forEach(t => t.addEventListener('click', () => switchIntelTab(t.dataset.intelTab)));
 
   // FAQ Render
   const faqList = document.getElementById('faqList');
@@ -1720,16 +1817,18 @@ const CHANNELS = [
     });
   });
 
-  // Contact Channels & Form
+  // Contact Directory & Form
   const deskChannels = document.getElementById('deskChannels');
-  deskChannels.innerHTML = CHANNELS.map(ch => `
+  deskChannels.innerHTML = CONTACT_DIRECTORY.map(grp => `
     <div class="hud-card desk-channel">
       <div>
-        <span class="hud-no">${ch.label}</span>
-        <strong>${ch.value}</strong>
-        <small>${ch.sub}</small>
+        <span class="hud-no">${grp.group}</span>
+        <div class="desk-dir-lines">
+          ${grp.entries.map(p => `<div><strong>${p.name}</strong> – <a href="tel:${p.phone.replace(/\s+/g, '')}">${p.phone}</a></div>`).join('')}
+          ${grp.email ? `<div>Email: <a href="mailto:${grp.email}">${grp.email}</a></div>` : ''}
+        </div>
       </div>
-      ${ch.copyable ? `<button type="button" class="hud-btn-ghost" data-copy="${ch.copyable}">Copy</button>` : ''}
+      ${grp.email ? `<button type="button" class="hud-btn-ghost" data-copy="${grp.email}">Copy</button>` : ''}
     </div>
   `).join('');
   deskChannels.querySelectorAll('[data-copy]').forEach(btn => {
@@ -1872,7 +1971,7 @@ const CHANNELS = [
             <div class="reg-cat-grid">
               ${CATEGORIES.map(c => `
                 <button type="button" class="reg-cat-btn ${regForm.category === c.id ? 'active' : ''}" data-pick-cat="${c.id}">
-                  <span>${c.no} /</span><strong>${c.name}</strong><b>₹${c.fee} / member</b>
+                  <span>${c.no} /</span><strong>${c.title}</strong><small class="reg-cat-sub">${c.subtitle}</small><b>₹${c.fee} / member</b>
                 </button>`).join('')}
             </div>
             <div class="reg-err">${regErrors.category || ''}</div>
@@ -1933,7 +2032,7 @@ const CHANNELS = [
         <div class="reg-form-stack">
           <div class="hud-card">
             <span class="hud-no">ENTRY SUMMARY</span>
-            <h3 style="margin:6px 0 4px;font-family:Unbounded,sans-serif">${cat?.name} · ${regForm.team_name}</h3>
+            <h3 style="margin:6px 0 4px;font-family:Unbounded,sans-serif">${cat ? `${cat.title} (${cat.subtitle})` : ''} · ${regForm.team_name}</h3>
             <p class="hud-muted">${count} Squad Members × ₹${cat?.fee} = <strong style="color:#38bdf8">₹${total.toLocaleString('en-IN')}</strong> · ${regForm.college}</p>
           </div>
           <div class="hud-card">
@@ -1960,7 +2059,7 @@ const CHANNELS = [
     const record = {
       ...regForm,
       registration_id: `A27-${idNum}`,
-      category_name: cat.name,
+      category_name: `${cat.title} (${cat.subtitle})`,
       fee: cat.fee * (1 + regForm.members.length),
       created_at: new Date().toISOString(),
     };
@@ -2010,12 +2109,65 @@ const CHANNELS = [
     lookupPass(document.getElementById('verifyInput').value);
   });
 
+  // QR Camera Scanner (when BarcodeDetector & camera are available)
+  const scanQrBtn = document.getElementById('scanQrBtn');
+  const stopQrBtn = document.getElementById('stopQrBtn');
+  const qrScanBox = document.getElementById('qrScanBox');
+  const qrVideo = document.getElementById('qrVideo');
+  const qrScanStatus = document.getElementById('qrScanStatus');
+  let qrStream = null, qrTimer = 0;
+
+  stopQrScanner = () => {
+    if (qrTimer) { cancelAnimationFrame(qrTimer); qrTimer = 0; }
+    if (qrStream) { qrStream.getTracks().forEach(t => t.stop()); qrStream = null; }
+    if (qrVideo) qrVideo.srcObject = null;
+    if (qrScanBox) qrScanBox.hidden = true;
+  };
+
+  if (stopQrBtn) stopQrBtn.addEventListener('click', stopQrScanner);
+  if (scanQrBtn) {
+    scanQrBtn.addEventListener('click', async () => {
+      if (!('BarcodeDetector' in window) || !navigator.mediaDevices?.getUserMedia) {
+        window.__flash('Live QR camera unavailable here — enter Team ID or scan with phone camera');
+        return;
+      }
+      try {
+        qrStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+        qrVideo.srcObject = qrStream;
+        await qrVideo.play();
+        qrScanBox.hidden = false;
+        qrScanStatus.textContent = 'Scanning for MISSION AIRA A27 QR Pass…';
+        const detector = new window.BarcodeDetector({ formats: ['qr_code'] });
+        const scanTick = async () => {
+          if (!qrStream) return;
+          try {
+            const codes = await detector.detect(qrVideo);
+            if (codes.length && codes[0].rawValue) {
+              const raw = codes[0].rawValue;
+              const match = raw.match(/(?:verify=)?((?:A27|ARV27)-\d+)/i);
+              const extracted = match ? match[1].toUpperCase() : raw.trim().toUpperCase();
+              document.getElementById('verifyInput').value = extracted;
+              stopQrScanner();
+              lookupPass(extracted);
+              return;
+            }
+          } catch {}
+          qrTimer = requestAnimationFrame(scanTick);
+        };
+        qrTimer = requestAnimationFrame(scanTick);
+      } catch {
+        stopQrScanner();
+        window.__flash('Camera permission denied — enter Team ID manually');
+      }
+    });
+  }
+
   // Global Action Dispatcher (Nav, Orbs, Story Pills, Menu)
   window.__missionAction = (action, arg) => {
-    if (action === 'arenas') { openModal('arenas'); switchArenaTab('arenas'); }
-    else if (action === 'briefing') { openModal('arenas'); switchArenaTab('briefing'); }
-    else if (action === 'intel') { openModal('intel'); switchIntelTab('faq'); }
-    else if (action === 'desk') { openModal('intel'); switchIntelTab('desk'); }
+    if (action === 'arenas') openModal('arenas');
+    else if (action === 'briefing') openModal('briefing');
+    else if (action === 'intel') openModal('intel');
+    else if (action === 'desk') openModal('desk');
     else if (action === 'verify') { openModal('verify'); }
     else if (action === 'register') { openRegistration(arg || ''); }
   };
