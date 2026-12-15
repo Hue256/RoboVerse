@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#05060B" />
+  <meta name="description" content="MISSION AIRA A27 (Aditya RoboVerse 2K27) — Nationwide inter-college robotics championship. Jan 23, 2027 · Aditya Degree College, Kakinada." />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <title>MISSION AIRA A27 · Aditya RoboVerse 2K27</title>
+  <link rel="stylesheet" href="./experience.css" />
+</head>
+<body>
+  <canvas id="space" aria-hidden="true"></canvas>
+  <div id="spaceFallback" aria-hidden="true"></div>
+
+  <!-- Technical Scene Guides (ASTRAL Architectural Framing) -->
+  <div class="scene-guides" aria-hidden="true">
+    <i class="guide-h guide-top"></i>
+    <i class="guide-h guide-bottom"></i>
+    <i class="guide-v guide-left"></i>
+    <i class="guide-v guide-right"></i>
+    <i class="guide-v guide-mid"></i>
+    <span class="junction top left"></span>
+    <span class="junction top right"></span>
+    <span class="junction lower left"></span>
+    <span class="junction lower right"></span>
+    <span class="junction lower mid"></span>
+  </div>
+
+  <!-- Fixed HUD Overlay -->
+  <div class="ui">
+    <header>
+      <a href="#top" id="home" class="brand" aria-label="Mission AIRA A27 — Reset Flight">
+        <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <g class="logo-orbit">
+            <circle cx="24" cy="24" r="20" stroke="rgba(194,216,245,0.28)" stroke-width="1" stroke-dasharray="3 5" />
+            <circle cx="24" cy="4" r="2" fill="#38bdf8" />
+          </g>
+          <g class="logo-star-back">
+            <path d="M24 9 L26.4 21.6 L39 24 L26.4 26.4 L24 39 L21.6 26.4 L9 24 L21.6 21.6 Z" stroke="rgba(140,187,255,0.45)" stroke-width="1" fill="rgba(56,189,248,0.08)" />
+          </g>
+          <g class="logo-star-front">
+            <path d="M24 12 L25.8 22.2 L36 24 L25.8 25.8 L24 36 L22.2 25.8 L12 24 L22.2 22.2 Z" fill="#f4efe9" />
+            <circle cx="24" cy="24" r="2.2" fill="#03050c" />
+          </g>
+        </svg>
+        <span class="brand-text">
+          <strong>MISSION AIRA A27</strong>
+          <small>ADITYA ROBOVERSE · JAN 23, 2027</small>
+        </span>
+      </a>
+
+      <nav aria-label="Primary">
+        <span role="button" tabindex="0" data-action="arenas">ARENAS</span>
+        <span role="button" tabindex="0" data-action="briefing">BRIEFING</span>
+        <span role="button" tabindex="0" data-action="intel">INTEL</span>
+        <span role="button" tabindex="0" data-action="desk">DESK</span>
+        <span role="button" tabindex="0" data-action="verify">VERIFY</span>
+      </nav>
+
+      <div class="header-end">
+        <button type="button" id="headerRegisterBtn" class="glass cta-pill" aria-label="Register Team">
+          <span>REGISTER</span>
+        </button>
+        <button type="button" id="menuBtn" class="menu glass-icon" aria-label="Open Mission Command Index">
+          <i></i><i></i><i></i><i></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Outer Gutter Vertical Telemetry -->
+    <div class="side-readouts" aria-hidden="true">
+      <div class="side-readout side-upper">
+        <span>T-MINUS TO LAUNCH</span>
+        <span id="countdownReadout">00D · 00H · 00M · 00S</span>
+      </div>
+      <div class="side-readout side-lower">
+        <span>KAKINADA · 16.9624° N</span>
+        <span>82.2441° E</span>
+      </div>
+    </div>
+
+    <!-- Right Outer Gutter Floating Glass Orbs -->
+    <div class="socials" aria-label="Mission Quick Actions">
+      <button type="button" class="glass social" data-action="arenas" title="Arenas & Specs" aria-label="Arenas and Specs">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <circle cx="12" cy="12" r="3" />
+          <path d="M12 3v3M12 18v3M3 12h3M18 12h3" />
+        </svg>
+      </button>
+      <a class="glass social" href="https://www.google.com/maps/place/ADITYA+DEGREE+COLLEGE/@16.9624068,82.2430673,18.44z/data=!4m6!3m5!1s0x3a3828103ffffff9:0xc94d4ef9ef63f902!8m2!3d16.9623666!4d82.2441442!16s%2Fg%2F1tfjczc_?entry=ttu" target="_blank" rel="noopener noreferrer" title="Venue: Aditya Degree College, Kakinada" aria-label="Venue on Google Maps">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10z" />
+          <circle cx="12" cy="11" r="2.2" />
+        </svg>
+      </a>
+      <a class="glass social" href="./assets/rulebook.pdf" target="_blank" rel="noopener noreferrer" title="Official Rulebook PDF" aria-label="Official Rulebook PDF">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z" />
+          <path d="M14 2v5h5M9 13h6M9 17h4" />
+        </svg>
+      </a>
+      <button type="button" class="glass social" data-action="verify" title="Verify Team Pass" aria-label="Verify Team Pass">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2l7 3v6c0 5-3.4 9.4-7 11-3.6-1.6-7-6-7-11V5l7-3z" />
+          <path d="M9 12l2 2 4-4" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Scroll-Driven Editorial Narrative Chapter -->
+    <section class="hero" id="story" data-side="left" aria-hidden="false">
+      <p class="eyebrow" id="storyEyebrow">01 / NATIONWIDE ROBOTICS CHAMPIONSHIP</p>
+      <h1 id="storyTitle" aria-label="MISSION AIRA A27">
+        <span class="story-line" aria-hidden="true"></span>
+        <span class="story-line" aria-hidden="true"></span>
+      </h1>
+      <div class="story-support telemetry" id="storySupport">
+        <div class="telemetry-copy">
+          <span id="telemetryPrimary">ADITYA DEGREE COLLEGE · KAKINADA</span>
+          <span id="telemetrySecondary">JANUARY 23, 2027 · 07:30 AM IST</span>
+          <span id="telemetryNumeric">₹3,00,000 TOTAL PRIZE POOL</span>
+        </div>
+      </div>
+      <div class="story-actions" id="storyActions"></div>
+    </section>
+
+    <!-- Chapter Quick-Warp Rail -->
+    <div class="chapter-rail" id="chapterRail" aria-label="Jump to Mission Chapter"></div>
+
+    <footer>
+      <div class="coords">
+        <strong id="distance">FLIGHT — +10000 AU</strong>
+        <span id="sector">01 / LAUNCH SECTOR</span>
+      </div>
+
+      <div class="controls">
+        <span>SCROLL TO EXPLORE</span>
+      </div>
+
+      <button type="button" class="glass mobile-share" id="mobileIndexBtn" aria-label="Open Mission Command Index">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.5" />
+          <rect x="14" y="3" width="7" height="7" rx="1.5" />
+          <rect x="3" y="14" width="7" height="7" rx="1.5" />
+          <rect x="14" y="14" width="7" height="7" rx="1.5" />
+        </svg>
+      </button>
+
+      <button type="button" class="sound" id="sound" aria-pressed="false" aria-label="Toggle ambient space sound">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.5v5h4l5 4V5.5l-5 4H4z" />
+          <path class="waves" d="M16.5 8.8a4.5 4.5 0 0 1 0 6.4M19 6.3a8 8 0 0 1 0 11.4" />
+          <path class="cross" d="M16.5 9.5l4 5M20.5 9.5l-4 5" />
+        </svg>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Toast / HUD Notice -->
+  <div class="notice" id="notice" role="status" aria-live="polite"></div>
+
+  <!-- Runtime Fallback Hint -->
+  <div id="runtimeHint">Initializing deep-space flight telemetry…</div>
+
+  <!-- =========================================================
+       HUD DRAWERS & MODALS
+       ========================================================= -->
+
+  <!-- 1. Mission Command Index Drawer -->
+  <div class="hud-backdrop" id="commandBackdrop" hidden>
+    <div class="hud-modal hud-command" role="dialog" aria-modal="true" aria-labelledby="cmdTitle">
+      <div class="hud-modal-head">
+        <div>
+          <p class="hud-kicker">FLIGHT TELEMETRY INDEX</p>
+          <h2 id="cmdTitle">MISSION AIRA A27 COMMAND</h2>
+        </div>
+        <button type="button" class="hud-close" data-close-modal aria-label="Close">×</button>
+      </div>
+      <div class="hud-modal-body">
+        <div class="cmd-badges">
+          <div class="cmd-badge">
+            <img src="./assets/aditya-logo.jpg" alt="Aditya Degree College" />
+            <span>Aditya Degree College, Kakinada</span>
+          </div>
+          <div class="cmd-badge">
+            <img src="./assets/ai-dept-logo.png" alt="Department of AI" />
+            <span>Dept. of Artificial Intelligence</span>
+          </div>
+          <div class="cmd-badge">
+            <img src="./assets/robofest-logo.png" alt="Robofest" />
+            <span>National Robotics Championship</span>
+          </div>
+        </div>
+
+        <p class="hud-sublabel">WARP TO FLIGHT CHAPTER</p>
+        <div class="cmd-chapters" id="cmdChapters"></div>
+
+        <p class="hud-sublabel">MISSION MODULES</p>
+        <div class="cmd-grid">
+          <button type="button" class="cmd-tile" data-action="arenas">
+            <span class="cmd-no">01 /</span>
+            <strong>Arenas &amp; Specs</strong>
+            <small>Autonomous Robotics · Robo Football</small>
+          </button>
+          <button type="button" class="cmd-tile" data-action="briefing">
+            <span class="cmd-no">02 /</span>
+            <strong>Mission Briefing</strong>
+            <small>Purpose, Vision &amp; Kakinada Venue</small>
+          </button>
+          <button type="button" class="cmd-tile" data-action="intel">
+            <span class="cmd-no">03 /</span>
+            <strong>Pit-Lane Intel &amp; FAQ</strong>
+            <small>Eligibility, Power, Payouts &amp; Rulebook</small>
+          </button>
+          <button type="button" class="cmd-tile" data-action="desk">
+            <span class="cmd-no">04 /</span>
+            <strong>Comms Control Desk</strong>
+            <small>Organizing Committee &amp; Direct Query</small>
+          </button>
+          <button type="button" class="cmd-tile" data-action="verify">
+            <span class="cmd-no">05 /</span>
+            <strong>Gate Pass Verify</strong>
+            <small>Check Official A27-XXXX Team Pass</small>
+          </button>
+          <button type="button" class="cmd-tile highlight" data-action="register">
+            <span class="cmd-no">06 /</span>
+            <strong>Register Squad</strong>
+            <small>₹800 / Member · Instant QR Pass</small>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Arenas & Mission Briefing Drawer -->
+  <div class="hud-backdrop" id="arenasBackdrop" hidden>
+    <div class="hud-modal hud-wide" role="dialog" aria-modal="true" aria-labelledby="arenasModalTitle">
+      <div class="hud-modal-head">
+        <div>
+          <p class="hud-kicker">DRAFT RULES V1.0 · ₹3,00,000 TOTAL PRIZE POOL</p>
+          <h2 id="arenasModalTitle">ARENAS &amp; MISSION BRIEFING</h2>
+        </div>
+        <button type="button" class="hud-close" data-close-modal aria-label="Close">×</button>
+      </div>
+      <div class="hud-tabs" role="tablist">
+        <button type="button" class="hud-tab active" data-arena-tab="arenas">01 · ARENAS &amp; SPECS</button>
+        <button type="button" class="hud-tab" data-arena-tab="briefing">02 · MISSION &amp; VENUE</button>
+      </div>
+      <div class="hud-modal-body">
+        <div id="tabArenas" class="tab-panel active">
+          <div class="arena-grid" id="arenaCards"></div>
+        </div>
+        <div id="tabBriefing" class="tab-panel">
+          <div class="briefing-hero">
+            <img src="./assets/trophy.png" alt="Mission AIRA A27 Championship Trophy" class="briefing-trophy" />
+            <div>
+              <p class="hud-kicker">JANUARY 23, 2027 · ADITYA DEGREE COLLEGE, KAKINADA</p>
+              <h3>BUILT BY MAKERS. PROVEN ON TRACK.</h3>
+              <p>A single-day national championship uniting autonomous precision and 2v2 tactical robotics. Deadline to register: <strong>January 8, 2027 · 11:59 PM</strong>. Squad size: <strong>3–4 members</strong> (solo welcome in Autonomous).</p>
+              <div class="briefing-actions">
+                <a class="hud-btn-ghost" href="./assets/rulebook.pdf" target="_blank" rel="noopener noreferrer">Download Rulebook PDF ↗</a>
+                <a class="hud-btn-ghost" href="https://www.google.com/maps/place/ADITYA+DEGREE+COLLEGE/@16.9624068,82.2430673,18.44z/data=!4m6!3m5!1s0x3a3828103ffffff9:0xc94d4ef9ef63f902!8m2!3d16.9623666!4d82.2441442!16s%2Fg%2F1tfjczc_?entry=ttu" target="_blank" rel="noopener noreferrer">Open Venue in Google Maps ↗</a>
+              </div>
+            </div>
+          </div>
+          <div class="pillars-grid">
+            <article class="hud-card">
+              <span class="hud-no">01 /</span>
+              <h4>About the Arena</h4>
+              <p>MISSION AIRA A27 is a flagship nationwide inter-college robotics championship hosted by Aditya Degree College, Kakinada—bringing autonomous intelligence and high-speed robot combat sports under one roof.</p>
+            </article>
+            <article class="hud-card">
+              <span class="hud-no">02 /</span>
+              <h4>Our Purpose</h4>
+              <p>To move student engineering beyond textbook theory into real-world mechanical design, sensor fusion, and rapid field debugging—giving undergraduate innovators across India a high-stakes proving ground.</p>
+            </article>
+            <article class="hud-card">
+              <span class="hud-no">03 /</span>
+              <h4>Our Vision</h4>
+              <p>To establish Kakinada as a premier annual proving ground for grassroots robotics talent, cultivating a fearless builder community that turns college lab prototypes into industry-ready autonomous tech.</p>
+            </article>
+          </div>
+          <div class="info-strip-grid">
+            <div class="hud-card"><span>VENUE</span><strong>Aditya Degree College, Kakinada</strong></div>
+            <div class="hud-card"><span>DATE</span><strong>January 23, 2027 · 07:30 AM</strong></div>
+            <div class="hud-card"><span>ELIGIBILITY</span><strong>Nationwide Engineering &amp; Degree</strong></div>
+            <div class="hud-card"><span>SQUAD SIZE</span><strong>3–4 Members / Team (₹800/member)</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Pit-Lane Intel (FAQ) & Comms Control Desk Drawer -->
+  <div class="hud-backdrop" id="intelBackdrop" hidden>
+    <div class="hud-modal hud-wide" role="dialog" aria-modal="true" aria-labelledby="intelModalTitle">
+      <div class="hud-modal-head">
+        <div>
+          <p class="hud-kicker">PIT-LANE INTEL &amp; COMMS CHANNEL</p>
+          <h2 id="intelModalTitle">FAQ &amp; CONTROL DESK</h2>
+        </div>
+        <button type="button" class="hud-close" data-close-modal aria-label="Close">×</button>
+      </div>
+      <div class="hud-tabs" role="tablist">
+        <button type="button" class="hud-tab active" data-intel-tab="faq">01 · FREQUENTLY ASKED</button>
+        <button type="button" class="hud-tab" data-intel-tab="desk">02 · REACH CONTROL DESK</button>
+      </div>
+      <div class="hud-modal-body">
+        <div id="tabFaq" class="tab-panel active">
+          <div class="faq-list" id="faqList"></div>
+        </div>
+        <div id="tabDesk" class="tab-panel">
+          <div class="desk-grid">
+            <div class="desk-channels" id="deskChannels"></div>
+            <form id="contactForm" class="hud-card desk-form" novalidate>
+              <div class="form-row-2">
+                <label>Your Name *<input type="text" name="name" required placeholder="Your name" /></label>
+                <label>Email Address *<input type="email" name="email" required placeholder="lead@college.edu" /></label>
+              </div>
+              <div class="form-row-2">
+                <label>College / Institution<input type="text" name="college" placeholder="e.g. Aditya Degree College" /></label>
+                <label>Topic
+                  <select name="topic">
+                    <option value="General / Rulebook">General / Rulebook</option>
+                    <option value="Autonomous Robotics">Autonomous Robotics</option>
+                    <option value="Robo Football">Robo Football</option>
+                    <option value="Payment / UTR Help">Payment / UTR Help</option>
+                    <option value="Sponsorship / Media">Sponsorship / Media</option>
+                  </select>
+                </label>
+              </div>
+              <label>Message *<textarea name="message" rows="4" required placeholder="Ask about bot specs, arena dimensions, reporting times, or accommodation..."></textarea></label>
+              <div class="desk-form-foot">
+                <span id="contactStatus">AVG. RESPONSE TIME · &lt; 24 HRS</span>
+                <button type="submit" class="hud-btn-primary">Send Message →</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Multi-Step Team Registration & Digital QR Pass Modal -->
+  <div class="hud-backdrop" id="registerBackdrop" hidden>
+    <div class="hud-modal hud-reg" role="dialog" aria-modal="true" aria-labelledby="regModalTitle">
+      <div class="hud-modal-head">
+        <div>
+          <p class="hud-kicker">MISSION AIRA A27 · ENTRY TERMINAL</p>
+          <h2 id="regModalTitle">REGISTER YOUR SQUAD</h2>
+        </div>
+        <button type="button" class="hud-close" data-close-modal aria-label="Close">×</button>
+      </div>
+
+      <div class="reg-steps" id="regSteps">
+        <button type="button" class="reg-step-tab active" data-step="0"><span>01 · CATEGORY &amp; TEAM</span></button>
+        <button type="button" class="reg-step-tab" data-step="1"><span>02 · LEAD &amp; MEMBERS</span></button>
+        <button type="button" class="reg-step-tab" data-step="2"><span>03 · PAYMENT &amp; PASS</span></button>
+      </div>
+
+      <div class="hud-modal-body" id="regBody"></div>
+
+      <div class="reg-footer" id="regFooter">
+        <div>
+          <span class="hud-sublabel">TOTAL ENTRY FEE</span>
+          <strong id="regFeeLabel">—</strong>
+        </div>
+        <div class="reg-footer-actions">
+          <button type="button" class="hud-btn-ghost" id="regBackBtn" hidden>Back</button>
+          <button type="button" class="hud-btn-primary" id="regNextBtn">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Gate Check-In / Pass Verification Modal -->
+  <div class="hud-backdrop" id="verifyBackdrop" hidden>
+    <div class="hud-modal hud-verify" role="dialog" aria-modal="true" aria-labelledby="verifyModalTitle">
+      <div class="hud-modal-head">
+        <div>
+          <p class="hud-kicker">GATE CHECK-IN · ADITYA DEGREE COLLEGE</p>
+          <h2 id="verifyModalTitle">VERIFY TEAM PASS</h2>
+        </div>
+        <button type="button" class="hud-close" data-close-modal aria-label="Close">×</button>
+      </div>
+      <div class="hud-modal-body">
+        <form id="verifyForm" class="verify-search">
+          <input type="text" id="verifyInput" placeholder="Enter Registration ID (e.g. A27-1042)" required />
+          <button type="submit" class="hud-btn-primary">Verify</button>
+        </form>
+        <div id="verifyResult" class="verify-result">
+          <p class="hud-muted">Enter your `A27-XXXX` or `ARV27-XXXX` Team ID to verify official entry status.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./experience.js"></script>
+</body>
+</html>
