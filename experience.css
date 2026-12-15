@@ -763,7 +763,7 @@ html.comet-active #cometCursor { display: block; }
   align-items: center;
   justify-content: center;
   padding: clamp(12px, 3vw, 32px);
-  background: rgba(2, 4, 12, .76);
+  background: rgba(3, 6, 16, .58); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   overscroll-behavior: contain;
@@ -1343,7 +1343,7 @@ html[data-page-hidden] * { animation-play-state: paused !important; }
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
 }
-#intelBackdrop .info-strip-grid { display: none; }
+#intelBackdrop .info-strip-grid { display: grid; margin-bottom: 18px; }
 #intelBackdrop .faq-item {
   background: rgba(12, 17, 38, .62);
   border: 1px solid rgba(139, 92, 246, .24);
@@ -1417,4 +1417,201 @@ html[data-page-hidden] * { animation-play-state: paused !important; }
 .socials .social:focus-visible::after {
   opacity: 1;
   transform: translate(0, -50%);
+}
+/* COSMIC GLASS MODAL & REGISTRATION POLISH */
+.hud-modal-body::-webkit-scrollbar { width: 6px; }
+.hud-modal-body::-webkit-scrollbar-track { background: rgba(255, 255, 255, .03); border-radius: 999px; }
+.hud-modal-body::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, .28); border-radius: 999px; }
+.hud-modal-body::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, .48); }
+
+#intelBackdrop .faq-q {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #f4f4f5;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+}
+#intelBackdrop .faq-q:hover { color: #7dd3fc; }
+
+#registerBackdrop .hud-modal.hud-reg {
+  background: radial-gradient(circle at 15% 10%, rgba(56, 189, 248, .12), transparent 46%),
+              radial-gradient(circle at 88% 90%, rgba(124, 58, 237, .12), transparent 50%),
+              rgba(7, 11, 24, .88);
+  border: 1px solid rgba(56, 189, 248, .25);
+  box-shadow: 0 28px 90px rgba(0, 0, 0, .78), inset 0 1px 0 rgba(255, 255, 255, .08);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+#registerBackdrop .reg-step-tab.active {
+  color: #e0f2fe;
+  border-top-color: #38bdf8;
+}
+#registerBackdrop .reg-cat-card,
+#registerBackdrop .hud-card {
+  background: rgba(12, 18, 36, .68);
+  border: 1px solid rgba(255, 255, 255, .11);
+  border-radius: 14px;
+  transition: border-color .2s ease, background .2s ease, transform .2s ease;
+}
+#registerBackdrop .reg-cat-card:hover,
+#registerBackdrop .reg-cat-card.selected,
+#registerBackdrop .reg-cat-card[aria-pressed="true"] {
+  border-color: rgba(56, 189, 248, .55);
+  background: rgba(14, 26, 48, .85);
+}
+#registerBackdrop input:not([type="checkbox"]):not([type="radio"]),
+#registerBackdrop select,
+#registerBackdrop textarea {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  background: rgba(5, 9, 20, .72);
+  color: #f4f4f5;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+#registerBackdrop input:not([type="checkbox"]):not([type="radio"]):focus,
+#registerBackdrop select:focus,
+#registerBackdrop textarea:focus {
+  border-color: rgba(56, 189, 248, .65);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, .14);
+}
+#regConsentCheck { width: 16px !important; height: 16px !important; flex-shrink: 0; margin: 2px 0 0 !important; padding: 0 !important; accent-color: #38bdf8; cursor: pointer; }
+
+#regNextBtn:disabled,
+#regNextBtn:disabled:hover {
+  opacity: 0.42;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+  filter: saturate(0.45);
+}
+#regBackBtn { position: relative; z-index: 2; pointer-events: auto; cursor: pointer; }
+
+/* Cosmic-Glass FAQ Participant Guide Upgrades */
+#intelBackdrop .info-strip-grid .hud-card {
+  background: rgba(12, 18, 38, .66);
+  border: 1px solid rgba(56, 189, 248, .22);
+  border-radius: 14px;
+  padding: 13px 15px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+#intelBackdrop .info-strip-grid .hud-card span {
+  color: #7dd3fc;
+}
+.faq-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.faq-search-wrap {
+  position: relative;
+  flex: 1;
+}
+.faq-search-wrap svg {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 15px;
+  height: 15px;
+  color: rgba(125, 211, 252, .75);
+  pointer-events: none;
+}
+#faqSearchInput {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 14px 10px 38px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, .26);
+  background: rgba(6, 10, 24, .75);
+  color: #f4f4f5;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+#faqSearchInput::placeholder { color: rgba(244, 244, 245, .42); }
+#faqSearchInput:focus {
+  border-color: rgba(56, 189, 248, .65);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, .14);
+}
+.faq-toggle-all {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+#intelBackdrop .faq-q-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+#intelBackdrop .faq-q span.q-no {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(56, 189, 248, .12);
+  border: 1px solid rgba(56, 189, 248, .28);
+  color: #7dd3fc;
+  font-size: 10px;
+  letter-spacing: .1em;
+  margin-right: 0;
+  flex-shrink: 0;
+}
+#intelBackdrop .faq-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  background: rgba(255, 255, 255, .04);
+  color: #7dd3fc;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+#intelBackdrop .faq-item.open .faq-icon {
+  background: rgba(56, 189, 248, .18);
+  border-color: rgba(56, 189, 248, .5);
+}
+#intelBackdrop .faq-a {
+  padding: 0 20px 18px 56px;
+  color: rgba(244, 244, 245, .82);
+}
+.faq-empty {
+  text-align: center;
+  padding: 22px;
+  font-size: 13px;
+  color: rgba(244, 244, 245, .75);
+}
+.faq-empty a { color: #7dd3fc; }
+.faq-footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, .09);
+}
+.faq-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+@media (max-width: 720px) {
+  .faq-toolbar, .faq-footer-bar { flex-direction: column; align-items: stretch; }
+  .faq-footer-actions { justify-content: flex-end; }
+  #intelBackdrop .faq-a { padding-left: 18px; }
 }

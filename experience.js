@@ -104,7 +104,7 @@ const FAQS = [
   },
   {
     q: 'What should we bring to the venue on January 23, 2027?',
-    a: 'Bring your assembled robot, spare batteries and chargers, repair tools, laptop/controllers, valid college ID cards for all registered members, and your registration pass (with QR code) for check-in between 07:30 AM and 10:00 AM.',
+    a: 'Bring your assembled robot, spare batteries and chargers, repair tools, laptop/controllers, valid college ID cards for all registered members, and your official registration pass (soft copy or hard copy accepted) for check-in between 07:30 AM and 10:00 AM.',
   },
   {
     q: 'Will power outlets and practice arenas be available at Aditya Degree College, Kakinada?',
@@ -1782,24 +1782,58 @@ const CONTACT_DIRECTORY = [
     btn.addEventListener('click', () => openRegistration(btn.dataset.regCat));
   });
 
-  // FAQ Render
+  // FAQ Render with Search & Expand/Collapse All
   const faqList = document.getElementById('faqList');
-  faqList.innerHTML = FAQS.map((item, i) => `
-    <div class="faq-item ${i === 0 ? 'open' : ''}">
-      <button type="button" class="faq-q">
-        <span><span class="q-no">Q0${i + 1}</span>${item.q}</span>
-        <span>${i === 0 ? '−' : '+'}</span>
-      </button>
-      <div class="faq-a">${item.a}</div>
-    </div>
-  `).join('');
-  faqList.querySelectorAll('.faq-q').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const item = btn.parentElement;
-      const open = item.classList.toggle('open');
-      btn.lastElementChild.textContent = open ? '−' : '+';
+  const faqSearchInput = document.getElementById('faqSearchInput');
+  const faqToggleAllBtn = document.getElementById('faqToggleAllBtn');
+  let allExpanded = false;
+
+  function renderFaqs(query = '') {
+    const q = query.trim().toLowerCase();
+    const filtered = FAQS.map((item, idx) => ({ ...item, idx }))
+      .filter(item => !q || item.q.toLowerCase().includes(q) || item.a.toLowerCase().includes(q));
+
+    if (!filtered.length) {
+      faqList.innerHTML = `<div class="hud-card faq-empty">No matching questions for <strong>"${query}"</strong>. Check the <a href="./assets/guidelines.pdf" target="_blank" rel="noopener noreferrer">Schedule &amp; Guidelines PDF ↗</a> or reach out via Contact.</div>`;
+      return;
+    }
+
+    faqList.innerHTML = filtered.map((item, visibleIdx) => {
+      const isOpen = allExpanded || Boolean(q) || visibleIdx === 0;
+      const num = String(item.idx + 1).padStart(2, '0');
+      return `
+        <div class="faq-item ${isOpen ? 'open' : ''}">
+          <button type="button" class="faq-q" aria-expanded="${isOpen}">
+            <span class="faq-q-title"><span class="q-no">Q${num}</span><span>${item.q}</span></span>
+            <span class="faq-icon" aria-hidden="true">${isOpen ? '−' : '+'}</span>
+          </button>
+          <div class="faq-a">${item.a}</div>
+        </div>
+      `;
+    }).join('');
+
+    faqList.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const open = item.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(open));
+        const icon = btn.querySelector('.faq-icon');
+        if (icon) icon.textContent = open ? '−' : '+';
+      });
     });
-  });
+  }
+
+  renderFaqs();
+  if (faqSearchInput) {
+    faqSearchInput.addEventListener('input', e => renderFaqs(e.target.value));
+  }
+  if (faqToggleAllBtn) {
+    faqToggleAllBtn.addEventListener('click', () => {
+      allExpanded = !allExpanded;
+      faqToggleAllBtn.textContent = allExpanded ? 'Collapse All' : 'Expand All';
+      renderFaqs(faqSearchInput ? faqSearchInput.value : '');
+    });
+  }
 
   // Contact Directory & Form
   const deskChannels = document.getElementById('deskChannels');
@@ -1887,7 +1921,7 @@ const CONTACT_DIRECTORY = [
       });
     }
     if (step === 2) {
-      if (!f.consent) e.consent = 'Please accept the Rulebook & Declaration';
+      if (!f.consent) e.consent = 'Please accept the Schedule & Guidelines Declaration';
     }
     regErrors = e;
     return Object.keys(e).length === 0;
@@ -1928,7 +1962,7 @@ const CONTACT_DIRECTORY = [
           </div>
           <div class="briefing-actions">
             <button type="button" class="hud-btn-primary" id="copyPassIdBtn">Copy Team ID</button>
-            <button type="button" class="hud-btn-ghost" id="printPassBtn">Print / Save Pass</button>
+            <button type="button" class="hud-btn-ghost" id="downloadPassBtn">Download Pass</button>
             <button type="button" class="hud-btn-ghost" id="donePassBtn">Done</button>
           </div>
         </div>
@@ -1937,7 +1971,150 @@ const CONTACT_DIRECTORY = [
         try { await navigator.clipboard.writeText(regResult.registration_id); } catch {}
         window.__flash(`Copied ${regResult.registration_id}`);
       });
-      document.getElementById('printPassBtn').addEventListener('click', () => window.print());
+      document.getElementById('downloadPassBtn').addEventListener('click', () => {
+        const escPdf = (s) => String(s ?? '')
+          .replace(/[^\x20-\x7E]/g, (ch) => ch === '\u20B9' ? 'Rs. ' : ch === '\u2013' || ch === '\u2014' ? '-' : ch === '\u00B7' ? '|' : ' ')
+          .replace(/\\/g, '\\\\')
+          .replace(/\(/g, '\\(')
+          .replace(/\)/g, '\\)');
+        const trunc = (s, n) => { const str = String(s ?? ''); return str.length > n ? str.slice(0, n - 3) + '...' : str; };
+
+        const W = 612, H = 380;
+        const ops = [];
+        const txt = (font, size, r, g, b, x, y, str) => {
+          ops.push(`BT ${font} ${size} Tf ${r} ${g} ${b} rg ${x} ${y} Td (${escPdf(str)}) Tj ET`);
+        };
+        const rect = (r, g, b, x, y, w, h) => {
+          ops.push(`${r} ${g} ${b} rg ${x} ${y} ${w} ${h} re f`);
+        };
+        const strokeRect = (r, g, b, lw, x, y, w, h) => {
+          ops.push(`${r} ${g} ${b} RG ${lw} w ${x} ${y} ${w} ${h} re S`);
+        };
+
+        // 1. Deep-space cosmic background & subtle starfield
+        rect('0.020', '0.035', '0.078', 0, 0, W, H);
+        rect('0.035', '0.062', '0.135', 18, 18, W - 36, H - 36);
+        const stars = [
+          [42,330,1.4],[118,342,1.0],[245,325,1.2],[390,338,1.5],[510,328,1.0],[568,310,1.3],
+          [34,210,1.1],[415,245,1.2],[575,180,1.4],[48,95,1.3],[295,62,1.0],[558,72,1.2],
+          [175,295,0.9],[335,288,1.1],[445,120,1.0],[95,155,0.9],[530,245,1.1]
+        ];
+        for (const [sx, sy, sr] of stars) rect('0.75', '0.90', '1.00', sx, sy, sr, sr);
+
+        // 2. Cosmic cyan outer frame & HUD corner brackets
+        strokeRect('0.220', '0.741', '0.973', 1.2, 18, 18, W - 36, H - 36);
+        strokeRect('0.140', '0.320', '0.520', 0.6, 23, 23, W - 46, H - 46);
+        ops.push('0.220 0.741 0.973 RG 2.2 w');
+        ops.push('18 344 m 18 362 l 36 362 l S');
+        ops.push('576 362 m 594 362 l 594 344 l S');
+        ops.push('18 36 m 18 18 l 36 18 l S');
+        ops.push('576 18 m 594 18 l 594 36 l S');
+
+        // 3. Top header band & Confirmed pill
+        rect('0.055', '0.098', '0.205', 24, 304, W - 48, 52);
+        ops.push('0.220 0.741 0.973 RG 0.8 w 24 304 m 588 304 l S');
+        txt('/F2', 13, '0.957', '0.957', '0.961', 36, 334, 'MISSION AIRA A27  //  OFFICIAL ENTRY PASS');
+        txt('/F1', 8.5, '0.560', '0.780', '0.950', 36, 316, 'ADITYA ROBOVERSE 2K27  |  JAN 23, 2027  |  ADITYA DEGREE COLLEGE, KAKINADA');
+
+        rect('0.060', '0.260', '0.210', 488, 318, 86, 22);
+        strokeRect('0.200', '0.820', '0.600', 0.9, 488, 318, 86, 22);
+        txt('/F2', 8.5, '0.450', '0.960', '0.720', 503, 326, 'CONFIRMED');
+
+        // 4. Hero Team ID & Category
+        txt('/F1', 8, '0.480', '0.640', '0.820', 36, 284, 'SQUAD PASS IDENTIFIER');
+        txt('/F2', 28, '0.220', '0.741', '0.973', 36, 253, regResult.registration_id);
+        txt('/F2', 11, '0.957', '0.957', '0.961', 36, 234, trunc(regResult.category_name, 46));
+        txt('/F1', 8.5, '0.680', '0.740', '0.840', 36, 219, 'REPORTING & CHECK-IN: 07:30 AM SHARP  |  SAFETY INSPECTION MANDATORY');
+
+        // 5. Render Vector QR Code inside a clean white card on the right
+        const qrBoxX = 468, qrBoxY = 192, qrBoxSize = 102;
+        rect('0.980', '0.985', '0.995', qrBoxX, qrBoxY, qrBoxSize, qrBoxSize);
+        strokeRect('0.220', '0.741', '0.973', 1.2, qrBoxX, qrBoxY, qrBoxSize, qrBoxSize);
+        try {
+          const tmp = document.createElement('div');
+          tmp.innerHTML = generateQrSvg(`${location.origin}/?verify=${regResult.registration_id}`);
+          const svg = tmp.querySelector('svg');
+          const vb = (svg?.getAttribute('viewBox') || '0 0 29 29').split(/\s+/).map(Number);
+          const vbW = vb[2] || 29, vbH = vb[3] || 29;
+          const pad = 7, inner = qrBoxSize - pad * 2;
+          const sx = inner / vbW, sy = inner / vbH;
+          ops.push('0.030 0.050 0.110 rg');
+          svg?.querySelectorAll('rect').forEach(rEl => {
+            const fill = (rEl.getAttribute('fill') || '').toLowerCase();
+            if (fill === '#fff' || fill === '#ffffff' || fill === 'white' || fill === 'none') return;
+            const rx = parseFloat(rEl.getAttribute('x') || '0');
+            const ry = parseFloat(rEl.getAttribute('y') || '0');
+            const rw = parseFloat(rEl.getAttribute('width') || '0');
+            const rh = parseFloat(rEl.getAttribute('height') || '0');
+            if (rw > 0 && rh > 0 && rw < vbW * 0.9) {
+              const px = (qrBoxX + pad + rx * sx).toFixed(2);
+              const py = (qrBoxY + qrBoxSize - pad - (ry + rh) * sy).toFixed(2);
+              ops.push(`${px} ${py} ${(rw * sx).toFixed(2)} ${(rh * sy).toFixed(2)} re f`);
+            }
+          });
+        } catch {}
+        txt('/F1', 7.2, '0.560', '0.780', '0.950', 485, 181, 'GATE SCAN CODE');
+
+        // 6. Divider line before metadata grid
+        ops.push('0.220 0.741 0.973 RG 0.5 w 36 172 m 576 172 l S');
+
+        // 7. Two-column metadata cards
+        const squadNames = [regResult.lead_name, ...(regResult.members || []).map(m => m.name)].filter(Boolean).join(', ');
+        const feeText = `Rs. ${Number(regResult.fee || 0).toLocaleString('en-IN')} (${1 + (regResult.members || []).length} x Rs. 800)`;
+        const accomText = regResult.accommodation === 'yes' ? 'Yes (Rs. 250/day incl. meals)' : 'No';
+
+        const field = (x, y, label, val, maxLen = 36) => {
+          txt('/F1', 7.5, '0.480', '0.640', '0.820', x, y, label);
+          txt('/F2', 10, '0.957', '0.957', '0.961', x, y - 13, trunc(val, maxLen));
+        };
+
+        field(36,  154, 'TEAM NAME', regResult.team_name, 32);
+        field(305, 154, 'INSTITUTION & CITY', `${regResult.college}, ${regResult.city}`, 36);
+        field(36,  120, 'TEAM LEAD & CONTACT', `${regResult.lead_name} (${regResult.lead_phone})`, 34);
+        field(305, 120, 'ENTRY FEE STATUS', feeText, 36);
+        field(36,  86,  `SQUAD ROSTER (${1 + (regResult.members || []).length} MEMBERS)`, squadNames, 38);
+        field(305, 86,  'ACCOMMODATION', accomText, 36);
+
+        // 8. Perforated boarding-pass footer strip
+        ops.push('0.220 0.741 0.973 RG 0.8 w [3 3] 0 d 24 54 m 588 54 l S [] 0 d');
+        txt('/F1', 8, '0.780', '0.860', '0.960', 36, 36, 'Present this pass (soft copy or hard copy accepted) & valid physical College ID cards at check-in.');
+        txt('/F2', 8, '0.220', '0.741', '0.973', 462, 36, 'ADITYA ROBOVERSE // A27');
+
+        const contentStream = ops.join('\n');
+        const objs = [
+          '1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj',
+          '2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj',
+          `3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >> endobj`,
+          `4 0 obj << /Length ${contentStream.length} >> stream\n${contentStream}\nendstream endobj`,
+          '5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj',
+          '6 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj'
+        ];
+
+        let pdf = '%PDF-1.4\n';
+        const offsets = [0];
+        for (const obj of objs) {
+          offsets.push(pdf.length);
+          pdf += obj + '\n';
+        }
+        const xrefStart = pdf.length;
+        pdf += `xref\n0 ${objs.length + 1}\n`;
+        pdf += '0000000000 65535 f \n';
+        for (let i = 1; i <= objs.length; i++) {
+          pdf += `${String(offsets[i]).padStart(10, '0')} 0000 n \n`;
+        }
+        pdf += `trailer << /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
+
+        const blob = new Blob([pdf], { type: 'application/pdf' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `${regResult.registration_id}-Mission-AIRA-A27-Pass.pdf`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        window.__flash(`Downloading ${link.download}`);
+      });
       document.getElementById('donePassBtn').addEventListener('click', closeAllModals);
       return;
     }
@@ -1946,6 +2123,7 @@ const CONTACT_DIRECTORY = [
     regFooter.hidden = false;
     regBackBtn.hidden = regStep === 0;
     regNextBtn.textContent = regStep < 2 ? 'Next →' : 'Confirm & Issue Pass →';
+    regNextBtn.disabled = (regStep === 2 && !regForm.consent);
 
     if (regStep === 0) {
       regBody.innerHTML = `
@@ -2022,19 +2200,36 @@ const CONTACT_DIRECTORY = [
           <div class="hud-card">
             <span class="hud-no">DECLARATION &amp; TERMS</span>
             <p class="hud-muted" style="margin:8px 0">All squad members must carry valid physical college ID cards at Aditya Degree College, Kakinada on Jan 23, 2027 (07:30 AM check-in). Robots must pass safety inspection.</p>
-            <a href="./assets/rulebook.pdf" target="_blank" rel="noopener noreferrer" class="hud-btn-ghost" style="margin:6px 0 12px">Read Official Rulebook PDF ↗</a>
+            <a href="./assets/guidelines.pdf" target="_blank" rel="noopener noreferrer" class="hud-btn-ghost" style="margin:6px 0 14px;display:inline-flex">Read Schedule &amp; Guidelines PDF ↗</a>
             <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:13px">
               <input type="checkbox" id="regConsentCheck" ${regForm.consent ? 'checked' : ''} style="margin-top:3px;accent-color:#38bdf8" />
-              <span>I declare all team details are accurate and our squad agrees to abide by the MISSION AIRA A27 Rulebook.</span>
+              <span>I declare all team details are accurate and our squad agrees to abide by the MISSION AIRA A27 Schedule &amp; Guidelines.</span>
             </label>
             <div class="reg-err">${regErrors.consent || ''}</div>
           </div>
         </div>`;
-      document.getElementById('regConsentCheck').addEventListener('change', e => { regForm.consent = e.target.checked; });
+      const consentEl = document.getElementById('regConsentCheck');
+      consentEl.addEventListener('change', e => {
+        regForm.consent = e.target.checked;
+        if (regForm.consent) {
+          regErrors.consent = '';
+          const errEl = consentEl.closest('.hud-card')?.querySelector('.reg-err');
+          if (errEl) errEl.textContent = '';
+        }
+        regNextBtn.disabled = !regForm.consent;
+      });
     }
   }
 
-  regBackBtn.addEventListener('click', () => { if (regStep > 0) { regStep--; renderRegistration(); } });
+  regBackBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (regStep > 0) {
+      regStep--;
+      regErrors = {};
+      renderRegistration();
+      if (regBody) regBody.scrollTop = 0;
+    }
+  });
   regNextBtn.addEventListener('click', () => {
     if (!validateReg(regStep)) { renderRegistration(); window.__flash('Please complete highlighted fields'); return; }
     if (regStep < 2) { regStep++; renderRegistration(); return; }
@@ -2053,7 +2248,6 @@ const CONTACT_DIRECTORY = [
     } catch {}
     regResult = record;
     renderRegistration();
-    window.__flash(`Team Pass ${record.registration_id} issued`);
   });
 
   function openRegistration(catId = '') {
