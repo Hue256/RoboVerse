@@ -1615,3 +1615,72 @@ html[data-page-hidden] * { animation-play-state: paused !important; }
   .faq-footer-actions { justify-content: flex-end; }
   #intelBackdrop .faq-a { padding-left: 18px; }
 }
+/* RESPONSIVE POLISH PASS */
+html, body { max-width: 100%; overflow-x: clip; }
+
+@media (max-width: 720px), (pointer: coarse) {
+  .chapter-rail { bottom: calc(var(--frame-bottom) + 56px); }
+  .hud-modal {
+    max-height: 92dvh;
+    border-radius: 18px;
+  }
+  .hud-modal-head {
+    padding: 16px 18px 12px;
+  }
+  .hud-modal-body {
+    padding: 16px 18px 20px;
+  }
+  .reg-steps {
+    padding: 10px 18px 0;
+    gap: 6px;
+  }
+  .reg-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 14px 18px 16px;
+  }
+  .reg-footer-actions {
+    width: 100%;
+    justify-content: stretch;
+  }
+  .reg-footer-actions > button {
+    flex: 1;
+    justify-content: center;
+  }
+  .pass-card { padding: 16px; }
+  .pass-id { font-size: clamp(22px, 7vw, 32px); }
+}
+
+@media (max-height: 640px) and (max-width: 720px) {
+  .ui .hero, .ui .hero[data-side] {
+    top: 46%;
+  }
+  .story-panel-extra {
+    max-height: 24dvh;
+  }
+}
+/* MOBILE PANEL & READOUT FIX */
+@media (max-width: 720px), (pointer: coarse) {
+  .side-readout.side-upper { display: none !important; }
+  .ui .hero, .ui .hero[data-side] {
+    top: calc(var(--frame-top) + 64px);
+    transform: translateY(0);
+    max-height: calc(100dvh - var(--frame-top) - var(--frame-bottom) - 118px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 12px;
+  }
+  .hero #storyTitle { font-size: clamp(22px, 6.8vw, 34px); }
+  .story-panel-extra {
+    max-height: none !important;
+    overflow: visible !important;
+    margin-top: 10px;
+  }
+  .story-prize-grid, .story-dir-grid {
+    gap: 8px;
+  }
+  .story-prize-card, .story-dir-group, .story-prize-total {
+    padding: 8px 10px;
+  }
+}
