@@ -1698,7 +1698,6 @@ html, body { max-width: 100%; overflow-x: clip; }
 .hud-btn-primary.reg-frozen:hover,
 .cta-pill.reg-frozen,
 .cta-pill.reg-frozen:hover,
-button.reg-frozen:disabled,
 button.reg-frozen:disabled:hover {
   opacity: 0.62 !important;
   background: rgba(12, 18, 34, 0.84) !important;
@@ -1708,8 +1707,8 @@ button.reg-frozen:disabled:hover {
   transform: none !important;
   filter: none !important;
   cursor: not-allowed !important;
-  pointer-events: none !important;
 }
+.orbit-hold-note[hidden] { display: none !important; }
 .orbit-hold-note {
   margin: 12px 0 0;
   padding: 10px 14px;
@@ -1737,4 +1736,32 @@ button.reg-frozen:disabled:hover {
 .hero[data-side="center"] .orbit-hold-note {
   margin-inline: auto;
   text-align: center;
+}
+#countdown,
+[id*="countdown"],
+.countdown-val,
+.t-minus-val {
+  font-weight: 800 !important;
+}
+
+/* Bold countdown readout */
+.t-minus,
+.t-minus-countdown,
+.countdown,
+.countdown-readout,
+[class*="countdown"],
+[id*="countdown"],
+[class*="t-minus"] {
+  font-weight: 900 !important;
+}
+
+#countdownReadout {
+  font-weight: 900 !important;
+}
+
+#storyEyebrow,
+.story-eyebrow {
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
 }

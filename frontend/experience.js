@@ -1,3 +1,15 @@
+﻿let REGISTRATION_OPEN = (() => {
+  try {
+    const q = new URLSearchParams(location.search).get('reg');
+    if (q === 'open' || q === '1' || q === 'true') return true;
+    if (q === 'freeze' || q === 'closed' || q === '0' || q === 'false') return false;
+    const saved = localStorage.getItem('mission_aira_reg_open');
+    if (saved === 'true') return true;
+    if (saved === 'false') return false;
+  } catch (_) {}
+  return false;
+})();
+const BACKEND_URL = "http://127.0.0.1:8000";
 /* ASTRAL Spatial Engine + MISSION AIRA A27 (Aditya RoboVerse 2K27) */
 
 if (document.fonts) {
@@ -489,6 +501,15 @@ const CONTACT_DIRECTORY = [
 
   addEventListener('keydown', e => {
     if (isModalOpen()) return;
+    if (['ArrowRight', 'ArrowLeft'].includes(e.key) &&
+        !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+      e.preventDefault();
+      const total = chapters.length || 1;
+      const cur = (typeof storyChapter === 'number' && storyChapter >= 0) ? storyChapter : 0;
+      const nextIdx = e.key === 'ArrowRight' ? (cur + 1) % total : (cur - 1 + total) % total;
+      warpToChapter(nextIdx);
+      return;
+    }
     if (['ArrowDown', 'PageDown', 'ArrowUp', 'PageUp', ' '].includes(e.key) &&
         !['BUTTON', 'A', 'INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
       e.preventDefault();
@@ -561,28 +582,7 @@ const CONTACT_DIRECTORY = [
   });
 
   const planetBuffers = new Map(), sphereGeometry = new Map();
-  const earthTexture = new Image();
-  earthTexture.addEventListener('load', () => {
-    const textureCanvas = document.createElement('canvas');
-    textureCanvas.width = 256;
-    textureCanvas.height = 128;
-    const textureContext = textureCanvas.getContext('2d', { willReadFrequently: true });
-    if (!textureContext) {
-      console.error('Unable to prepare the supplied Earth texture.');
-      return;
-    }
-    textureContext.drawImage(earthTexture, 0, 0, textureCanvas.width, textureCanvas.height);
-    planetMaps[0] = {
-      data: textureContext.getImageData(0, 0, textureCanvas.width, textureCanvas.height).data,
-      w: textureCanvas.width,
-      h: textureCanvas.height
-    };
-    planetBuffers.clear();
-  });
-  earthTexture.addEventListener('error', () => console.error('Unable to load ./assets/earth-daymap.jpg.'));
-  earthTexture.src = './assets/earth-daymap.jpg';
-
-  function sphereData(n) {
+function sphereData(n) {
     if (sphereGeometry.has(n)) return sphereGeometry.get(n);
     const c = Math.cos(0.20), s = Math.sin(0.20), a = [];
     for (let y = 0; y < n; y++) {
@@ -847,8 +847,8 @@ const CONTACT_DIRECTORY = [
       side: 'low-right',
       span: 460,
       actions: [
-        { label: 'Register Comet Chase →', primary: true, action: 'register', cat: 'autonomous' },
-        { label: 'Rulebook PDF ↗', href: './assets/rulebook.pdf' },
+        { label: 'Register Comet Chase', primary: true, action: 'register', cat: 'autonomous' },
+        { label: 'Rulebook PDF', href: './assets/rulebook_1.pdf' },
       ],
     },
     {
@@ -860,8 +860,8 @@ const CONTACT_DIRECTORY = [
       side: 'high-left',
       span: 460,
       actions: [
-        { label: 'Register Galactic Goal →', primary: true, action: 'register', cat: 'robo_football' },
-        { label: 'Rulebook PDF ↗', href: './assets/rulebook.pdf' },
+        { label: 'Register Galactic Goal', primary: true, action: 'register', cat: 'robo_football' },
+        { label: 'Rulebook PDF', href: './assets/rulebook_2.pdf' },
       ],
     },
     {
@@ -884,7 +884,7 @@ const CONTACT_DIRECTORY = [
       label: 'COMPETITION CHECK-IN & CONTACT',
       short: '06 · Contact',
       title: ['YOUR BOT', 'OUR ARENA'],
-      telemetry: ['COMPETITION CHECK-IN 07:30–10:00 AM · ADITYA DEGREE COLLEGE, KAKINADA', '', ''],
+      telemetry: ['COMPETITION CHECK-IN 07:30-10:00 AM · ADITYA DEGREE COLLEGE, KAKINADA', '', ''],
       side: 'right',
       span: 520,
     },
@@ -975,12 +975,12 @@ const CONTACT_DIRECTORY = [
       } else {
         el.type = 'button';
         if (act.action === 'register') {
-          el.disabled = true;
-          el.setAttribute('aria-disabled', 'true');
-          el.classList.add('reg-frozen');
-        } else {
-          el.addEventListener('click', () => window.__missionAction(act.action, act.cat));
+          el.disabled = false;
+          el.setAttribute('aria-disabled', String(!REGISTRATION_OPEN));
+          el.classList.toggle('reg-frozen', !REGISTRATION_OPEN);
+          el.dataset.regCta = act.cat || '';
         }
+        el.addEventListener('click', () => window.__missionAction(act.action, act.cat));
       }
       storyActions.appendChild(el);
     }
@@ -994,7 +994,7 @@ const CONTACT_DIRECTORY = [
           <article class="story-prize-card">
             <small>What Every Team Gets</small>
             <strong>Participant &amp; Event Perks</strong>
-            <p>Lunch &amp; snacks on Jan 23 for all participants, official participation certificates &amp; track practice from 07:30 AM – 08:30 AM on 23rd Jan 2027 (first-come, first-served).</p>
+            <p>Lunch &amp; snacks on Jan 23 for all participants, official participation certificates &amp; track practice from 07:30 AM - 08:30 AM on 23rd Jan 2027 (first-come, first-served).</p>
           </article>
           <article class="story-prize-card">
             <small>Outstation Hospitality</small>
@@ -1009,7 +1009,7 @@ const CONTACT_DIRECTORY = [
           ${CONTACT_DIRECTORY.map(grp => `
             <article class="story-dir-group">
               <small>${grp.group}</small>
-              ${grp.entries.map(p => `<p>${p.name} – <a href="tel:${p.phone.replace(/\s+/g, '')}">${p.phone}</a></p>`).join('')}
+              ${grp.entries.map(p => `<p>${p.name} - <a href="tel:${p.phone.replace(/\s+/g, '')}">${p.phone}</a></p>`).join('')}
               ${grp.email ? `<p>Email: <a href="mailto:${grp.email}">${grp.email}</a></p>` : ''}
             </article>
           `).join('')}
@@ -1064,6 +1064,7 @@ const CONTACT_DIRECTORY = [
       buildTitle(c);
       buildActions(c);
       buildStoryPanelExtra(slot);
+      window.__syncOrbitHoldByChapter?.(idx);
       const primaryEl = document.getElementById('telemetryPrimary');
       primaryEl.textContent = c.telemetry[0];
       primaryEl.classList.toggle('is-subtitle', Boolean(c.subtitleFirst));
@@ -1147,7 +1148,7 @@ const CONTACT_DIRECTORY = [
     if (now - lastReadout >= 80 || frames === 1) {
       lastReadout = now;
       const distance = 10000 + Math.floor(Math.max(0, travel - openingStoryPhase));
-      distanceEl.textContent = 'FLIGHT — +' + String(distance).padStart(5, '0') + ' AU';
+      distanceEl.textContent = 'FLIGHT - +' + String(distance).padStart(5, '0') + ' AU';
       sectorEl.textContent = [
         '01 / LAUNCH SECTOR',
         '02 / COMET CHASE SECTOR',
@@ -1589,7 +1590,7 @@ const CONTACT_DIRECTORY = [
 })();
 
 /* =========================================================
-   MISSION AIRA A27 — INTERACTIVE HUD DRAWERS & REGISTRATION
+   MISSION AIRA A27 - INTERACTIVE HUD DRAWERS & REGISTRATION
    ========================================================= */
 (() => {
   // 1. Compact Offline QR Code Matrix Generator (Byte Mode, Version 3, ECC-L)
@@ -1755,7 +1756,7 @@ const CONTACT_DIRECTORY = [
   arenaCards.innerHTML = CATEGORIES.map(c => `
     <article class="arena-card">
       <div class="arena-media">
-        <img src="${c.image}" alt="${c.title} — ${c.subtitle}" />
+        <img src="${c.image}" alt="${c.title} - ${c.subtitle}" />
         <span class="arena-tag">${c.tag}</span>
         <span class="arena-no">${c.no}<span>/</span></span>
       </div>
@@ -1777,8 +1778,8 @@ const CONTACT_DIRECTORY = [
           ${c.rules.map((r, i) => `<li><span>R0${i + 1}</span>${r}</li>`).join('')}
         </ol>
         <div class="arena-card-actions">
-          <button type="button" class="hud-btn-primary" data-reg-cat="${c.id}">${c.cta} →</button>
-          <a class="hud-btn-ghost" href="./assets/rulebook.pdf" target="_blank" rel="noopener noreferrer">Rulebook PDF ↗</a>
+          <button type="button" class="hud-btn-primary" data-reg-cat="${c.id}">${c.cta} </button>
+          <a class="hud-btn-ghost" href="${c.id === 'robo_football' ? './assets/rulebook_2.pdf' : './assets/rulebook_1.pdf'}" target="_blank" rel="noopener noreferrer">Rulebook PDF </a>
         </div>
       </div>
     </article>
@@ -1800,7 +1801,7 @@ const CONTACT_DIRECTORY = [
       .filter(item => !q || item.q.toLowerCase().includes(q) || item.a.toLowerCase().includes(q));
 
     if (!filtered.length) {
-      faqList.innerHTML = `<div class="hud-card faq-empty">No matching questions for <strong>"${query}"</strong>. Check the <a href="./assets/guidelines.pdf" target="_blank" rel="noopener noreferrer">Schedule &amp; Guidelines PDF ↗</a> or reach out via Contact.</div>`;
+      faqList.innerHTML = `<div class="hud-card faq-empty">No matching questions for <strong>"${query}"</strong>. Check the <a href="./assets/guidelines.pdf" target="_blank" rel="noopener noreferrer">Schedule &amp; Guidelines PDF </a> or reach out via Contact.</div>`;
       return;
     }
 
@@ -1848,7 +1849,7 @@ const CONTACT_DIRECTORY = [
       <div>
         <span class="hud-no">${grp.group}</span>
         <div class="desk-dir-lines">
-          ${grp.entries.map(p => `<div><strong>${p.name}</strong> – <a href="tel:${p.phone.replace(/\s+/g, '')}">${p.phone}</a></div>`).join('')}
+          ${grp.entries.map(p => `<div><strong>${p.name}</strong> - <a href="tel:${p.phone.replace(/\s+/g, '')}">${p.phone}</a></div>`).join('')}
           ${grp.email ? `<div>Email: <a href="mailto:${grp.email}">${grp.email}</a></div>` : ''}
         </div>
       </div>
@@ -1869,7 +1870,7 @@ const CONTACT_DIRECTORY = [
       window.__flash('Fill in name, email, and message');
       return;
     }
-    document.getElementById('contactStatus').textContent = '✓ LOGGED · RESPONSE WITHIN 24H';
+    document.getElementById('contactStatus').textContent = 'LOGGED · RESPONSE WITHIN 24H';
     window.__flash('Message transmitted to Mission AIRA A27 desk');
     e.target.reset();
   });
@@ -1942,7 +1943,7 @@ const CONTACT_DIRECTORY = [
     const cat = CATEGORIES.find(c => c.id === regForm.category);
     const count = 1 + regForm.members.length;
     const total = cat ? cat.fee * count : 0;
-    regFeeLabel.textContent = cat ? `₹${total.toLocaleString('en-IN')} (${count} × ₹${cat.fee})` : '—';
+    regFeeLabel.textContent = cat ? `₹${total.toLocaleString('en-IN')} (${count} × ₹${cat.fee})` : '-';
 
     if (regResult) {
       regModalTitle.textContent = `CONFIRMED · ${regResult.team_name.toUpperCase()}`;
@@ -2128,7 +2129,7 @@ const CONTACT_DIRECTORY = [
     regModalTitle.textContent = 'REGISTER YOUR SQUAD';
     regFooter.hidden = false;
     regBackBtn.hidden = regStep === 0;
-    regNextBtn.textContent = regStep < 2 ? 'Next →' : 'Confirm & Issue Pass →';
+    regNextBtn.textContent = regStep < 2 ? 'Next ' : 'Confirm & Issue Pass ';
     regNextBtn.disabled = (regStep === 2 && !regForm.consent);
 
     if (regStep === 0) {
@@ -2206,7 +2207,7 @@ const CONTACT_DIRECTORY = [
           <div class="hud-card">
             <span class="hud-no">DECLARATION &amp; TERMS</span>
             <p class="hud-muted" style="margin:8px 0">All squad members must carry valid physical college ID cards at Aditya Degree College, Kakinada on Jan 23, 2027 (07:30 AM check-in). Robots must pass safety inspection.</p>
-            <a href="./assets/guidelines.pdf" target="_blank" rel="noopener noreferrer" class="hud-btn-ghost" style="margin:6px 0 14px;display:inline-flex">Read Schedule &amp; Guidelines PDF ↗</a>
+            <a href="./assets/guidelines.pdf" target="_blank" rel="noopener noreferrer" class="hud-btn-ghost" style="margin:6px 0 14px;display:inline-flex">Read Schedule &amp; Guidelines PDF </a>
             <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:13px">
               <input type="checkbox" id="regConsentCheck" ${regForm.consent ? 'checked' : ''} style="margin-top:3px;accent-color:#38bdf8" />
               <span>I declare all team details are accurate and our squad agrees to abide by the MISSION AIRA A27 Schedule &amp; Guidelines.</span>
@@ -2236,24 +2237,77 @@ const CONTACT_DIRECTORY = [
       if (regBody) regBody.scrollTop = 0;
     }
   });
-  regNextBtn.addEventListener('click', () => {
+  regNextBtn.addEventListener('click', async () => {
+    if (!REGISTRATION_OPEN) { window.__flash('Registrations are currently closed'); return; }
     if (!validateReg(regStep)) { renderRegistration(); window.__flash('Please complete highlighted fields'); return; }
     if (regStep < 2) { regStep++; renderRegistration(); return; }
     const cat = CATEGORIES.find(c => c.id === regForm.category);
-    const idNum = 1000 + Math.floor(Math.random() * 8999);
-    const record = {
+    const payload = {
       ...regForm,
-      registration_id: `A27-${idNum}`,
-      category_name: `${cat.title} (${cat.subtitle})`,
-      fee: cat.fee * (1 + regForm.members.length),
-      created_at: new Date().toISOString(),
+      lead_phone: (regForm.lead_phone || '').replace(/\D/g, '').slice(-10),
+      lead_alt_phone: (regForm.lead_alt_phone || '').replace(/\D/g, '').slice(-10),
+      members: regForm.members.map(m => ({
+        name: (m.name || '').trim(),
+        contact: (m.contact || '').replace(/\D/g, '').slice(-10),
+      })),
     };
+    const base = BACKEND_URL.replace(/\/+$/, '');
+    if (!base || base.includes('YOUR-BACKEND-URL')) {
+      window.__flash('Set BACKEND_URL in experience.js before processing payments');
+      return;
+    }
+    regNextBtn.disabled = true;
     try {
-      const existing = JSON.parse(localStorage.getItem('aira27_registrations') || '[]');
-      localStorage.setItem('aira27_registrations', JSON.stringify([...existing, record]));
-    } catch {}
-    regResult = record;
-    renderRegistration();
+      const orderRes = await fetch(`${base}/api/payments/create-order`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const orderData = await orderRes.json();
+      if (!orderRes.ok) throw new Error(orderData.detail || 'Could not create Razorpay order');
+      if (typeof window.Razorpay !== 'function') throw new Error('Razorpay Checkout SDK not loaded');
+
+      const rzp = new window.Razorpay({
+        key: orderData.key_id,
+        amount: orderData.amount,
+        currency: orderData.currency || 'INR',
+        name: 'MISSION AIRA A27',
+        description: `${cat?.title || payload.category} - ${payload.team_name}`,
+        order_id: orderData.order_id,
+        prefill: { name: payload.lead_name, email: payload.lead_email, contact: payload.lead_phone },
+        handler: async (rzpResp) => {
+          try {
+            const verRes = await fetch(`${base}/api/payments/verify`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                ...payload,
+                frontend_origin: location.origin,
+                razorpay_order_id: rzpResp.razorpay_order_id,
+                razorpay_payment_id: rzpResp.razorpay_payment_id,
+                razorpay_signature: rzpResp.razorpay_signature,
+              }),
+            });
+            const verData = await verRes.json();
+            if (!verRes.ok) throw new Error(verData.detail || 'Payment verification failed');
+            regResult = verData;
+            try {
+              const ex = JSON.parse(localStorage.getItem('aira27_registrations') || '[]');
+              localStorage.setItem('aira27_registrations', JSON.stringify([...ex, verData]));
+            } catch {}
+            renderRegistration();
+          } catch (err) {
+            window.__flash(err.message || 'Verification error');
+            regNextBtn.disabled = !regForm.consent;
+          }
+        },
+        modal: { ondismiss: () => { regNextBtn.disabled = !regForm.consent; } },
+      });
+      rzp.open();
+    } catch (err) {
+      window.__flash(err.message || 'Payment initiation failed');
+      regNextBtn.disabled = !regForm.consent;
+    }
   });
 
   function openRegistration(catId = '') {
@@ -2265,10 +2319,25 @@ const CONTACT_DIRECTORY = [
     renderRegistration();
   }
 
+  const openRegisterModal = openRegistration;
+
   // 5. Pass Verification Lookup
   const verifyResult = document.getElementById('verifyResult');
-  function lookupPass(rawId) {
+  async function lookupPass(rawId) {
     const id = rawId.trim().toUpperCase();
+    const base = BACKEND_URL.replace(/\/+$/, '');
+    if (base && !base.includes('YOUR-BACKEND-URL')) {
+      try {
+        const res = await fetch(`${base}/api/registrations/verify/${encodeURIComponent(id)}`);
+        if (res.ok) {
+          const found = await res.json();
+          if (found) {
+            verifyResult.innerHTML = `<div class="hud-card"><span class="hud-no" style="color:#38bdf8">VERIFIED · ${found.registration_id || id}</span><h3>${found.team_name || ''}</h3><p class="hud-muted">Arena: ${found.category_name || ''} · Lead: ${found.lead_name || ''} · Payment: ${found.razorpay_payment_id || ''}</p></div>`;
+            return;
+          }
+        }
+      } catch {}
+    }
     let list = [];
     try { list = JSON.parse(localStorage.getItem('aira27_registrations') || '[]'); } catch {}
     const found = list.find(r => (r.registration_id || '').toUpperCase() === id);
@@ -2312,7 +2381,7 @@ const CONTACT_DIRECTORY = [
   if (scanQrBtn) {
     scanQrBtn.addEventListener('click', async () => {
       if (!('BarcodeDetector' in window) || !navigator.mediaDevices?.getUserMedia) {
-        window.__flash('Live QR camera unavailable here — enter Team ID or scan with phone camera');
+        window.__flash('Live QR camera unavailable here - enter Team ID or scan with phone camera');
         return;
       }
       try {
@@ -2341,7 +2410,7 @@ const CONTACT_DIRECTORY = [
         qrTimer = requestAnimationFrame(scanTick);
       } catch {
         stopQrScanner();
-        window.__flash('Camera permission denied — enter Team ID manually');
+        window.__flash('Camera permission denied - enter Team ID manually');
       }
     });
   }
@@ -2354,8 +2423,79 @@ const CONTACT_DIRECTORY = [
     else if (action === 'intel') openModal('intel');
     else if (action === 'desk') { Object.values(backdrops).forEach(b => { if (b) b.hidden = true; }); document.body.style.overflow = ''; window.__astral?.warpToChapter(5); }
     else if (action === 'verify') { openModal('verify'); }
-    else if (action === 'register') { return; }
+    else if (action === 'register') { if (!REGISTRATION_OPEN) { window.__showOrbitHoldNote?.(); return; } openRegisterModal(arg); }
   };
+
+
+  let orbitHoldTimer = null;
+  const ORBIT_HOLD_MSG = "We know you're excited- the registration gateway hasn't reached orbit yet. Hold your veins!";
+
+  const hideHoldPopup = () => {
+    if (orbitHoldTimer) {
+      clearTimeout(orbitHoldTimer);
+      orbitHoldTimer = null;
+    }
+    const toast = document.getElementById('orbitHoldToast');
+    if (toast) {
+      toast.hidden = true;
+      toast.style.setProperty('display', 'none', 'important');
+    }
+  };
+
+  const ensureHoldToast = () => {
+    let toast = document.getElementById('orbitHoldToast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'orbitHoldToast';
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('aria-live', 'polite');
+      toast.style.cssText = [
+        'position:fixed',
+        'left:50%',
+        'bottom:32px',
+        'transform:translateX(-50%)',
+        'z-index:9999',
+        'max-width:min(90vw,540px)',
+        'padding:14px 18px',
+        'border-radius:16px',
+        'background:rgba(7,10,22,0.72)',
+        'border:1px solid rgba(56,189,248,0.28)',
+        '-webkit-backdrop-filter:blur(8px)',
+        'backdrop-filter:blur(8px)',
+        'color:rgba(244,239,233,0.92)',
+        'font-family:"JetBrains Mono",ui-monospace,monospace',
+        'font-size:11.5px',
+        'font-weight:500',
+        'letter-spacing:0.06em',
+        'line-height:1.55',
+        'text-align:center',
+        'box-shadow:inset 0 1px 0 rgba(255,255,255,0.06),0 12px 30px rgba(3,5,12,0.45)',
+        'pointer-events:none'
+      ].join(';');
+      document.body.appendChild(toast);
+    }
+    toast.textContent = ORBIT_HOLD_MSG;
+    toast.hidden = false;
+    toast.style.setProperty('display', 'block', 'important');
+    return toast;
+  };
+
+  window.__syncOrbitHoldByChapter = () => {
+    hideHoldPopup();
+  };
+
+  window.__showOrbitHoldNote = () => {
+    hideHoldPopup();
+    ensureHoldToast();
+    orbitHoldTimer = setTimeout(() => {
+      hideHoldPopup();
+    }, 6900);
+  };
+
+  hideHoldPopup();
+  document.getElementById('headerRegisterBtn')?.addEventListener('click', () => {
+    window.__missionAction('register');
+  });
 
   document.querySelectorAll('[data-action]').forEach(el => {
     el.addEventListener('click', () => window.__missionAction(el.dataset.action));
@@ -2363,8 +2503,26 @@ const CONTACT_DIRECTORY = [
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); window.__missionAction(el.dataset.action); }
     });
   });
-  const _hdrReg = document.getElementById('headerRegisterBtn'); if (_hdrReg) { _hdrReg.disabled = true; _hdrReg.setAttribute('aria-disabled', 'true'); _hdrReg.classList.add('reg-frozen'); }
-  document.querySelectorAll('button[data-action="register"]').forEach(el => { el.disabled = true; el.setAttribute('aria-disabled', 'true'); el.classList.add('reg-frozen'); });
+  window.__syncRegistrationButtons = function syncRegistrationButtons() {
+    const btns = [
+      document.getElementById('headerRegisterBtn'),
+      ...document.querySelectorAll('button[data-action="register"]'),
+      ...document.querySelectorAll('[data-reg-cta]'),
+    ].filter(Boolean);
+    btns.forEach(el => {
+      el.disabled = false;
+      el.setAttribute('aria-disabled', String(!REGISTRATION_OPEN));
+      el.classList.toggle('reg-frozen', !REGISTRATION_OPEN);
+      el.title = REGISTRATION_OPEN ? '' : 'Registrations are currently closed';
+    });
+  };
+  window.__syncRegistrationButtons();
+  window.__setRegistrationOpen = open => {
+    REGISTRATION_OPEN = Boolean(open);
+    try { localStorage.setItem('mission_aira_reg_open', String(REGISTRATION_OPEN)); } catch (_) {}
+    window.__syncRegistrationButtons();
+    return REGISTRATION_OPEN;
+  };
   document.getElementById('menuBtn')?.addEventListener('click', () => openModal('command'));
   document.getElementById('mobileIndexBtn').addEventListener('click', () => openModal('command'));
 
@@ -2382,3 +2540,9 @@ const CONTACT_DIRECTORY = [
   document.addEventListener('visibilitychange', sync);
   sync();
 })();
+
+
+
+
+
+
