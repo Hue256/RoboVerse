@@ -1710,3 +1710,31 @@ button.reg-frozen:disabled:hover {
   cursor: not-allowed !important;
   pointer-events: none !important;
 }
+.orbit-hold-note {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  max-width: 46ch;
+  width: fit-content;
+  border-left: 2px solid rgba(56, 189, 248, 0.85);
+  background: rgba(10, 15, 30, 0.72);
+  color: rgba(244, 239, 233, 0.92);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  border-radius: 0 8px 8px 0;
+}
+
+.hero[data-side="right"] .orbit-hold-note,
+.hero[data-side="high-right"] .orbit-hold-note,
+.hero[data-side="low-right"] .orbit-hold-note {
+  margin-left: auto;
+  text-align: right;
+  border-left: none;
+  border-right: 2px solid rgba(56, 189, 248, 0.85);
+  border-radius: 8px 0 0 8px;
+}
+
+.hero[data-side="center"] .orbit-hold-note {
+  margin-inline: auto;
+  text-align: center;
+}
