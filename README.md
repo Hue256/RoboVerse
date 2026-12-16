@@ -1,64 +1,70 @@
-# MISSION AIRA A27 — Aditya RoboVerse
+# RoboVerse — Mission AIRA A27
 
-Official event web portal for **MISSION AIRA A27** by **Aditya RoboVerse** (Department of Artificial Intelligence, Aditya Degree College, Kakinada), scheduled for **January 23, 2027**.
+Web experience and backend service for **Mission AIRA A27**, organized into dedicated `frontend/` and `backend/` directories.
 
-Live Portal: **[mission-aira-a27.vercel.app](https://mission-aira-a27.vercel.app/)**
-
----
-
-## Overview
-
-MISSION AIRA A27 is an interactive, cosmic-themed static event portal featuring chapter-based navigation, event schedules, downloadable rulebooks and guidelines, and cosmic-glass UI modals.
-
-### Key Features
-* **Interactive Chapter Navigation:** Smooth section transitions with top telemetry indicators and responsive chapter panels.
-* **Event Documentation:** Direct access to the official **Rulebook** (`assets/rulebook.pdf`) and **Schedule & Guidelines** (`assets/guidelines.pdf`).
-* **Responsive Cosmic-Glass UI:** Optimized across desktop and mobile viewports with custom typography (`GEAR8.ttf`) and dark-space styling.
-* **Registration Status:** Registration triggers are currently held in a frozen state (`Orbit Hold`) ahead of the event.
-
----
-
-## Project Structure
+## Repository Structure
 
 ```text
-├── index.html              # Main entry point and modal markup
-├── experience.js           # Chapter navigation, telemetry, and modal interactions
-├── styles.css              # Cosmic-glass styling and responsive layout rules
-├── assets/
-│   ├── aditya-logo.jpg     # Aditya institutional branding
-│   ├── ai-dept-logo.png    # Department of AI emblem
-│   ├── favicon.svg         # Browser tab icon
-│   ├── GEAR8.ttf           # Custom display typeface
-│   ├── guidelines.pdf      # Official schedule and event guidelines
-│   └── rulebook.pdf        # Event rules and regulations
-└── README.md               # Project documentation
+RoboVerse/
+├── .gitignore
+├── README.md
+├── backend/
+│   ├── server.py
+│   ├── requirements.txt
+│   └── assets/
+│       ├── guidelines.pdf
+│       ├── rulebook_1.pdf
+│       └── rulebook_2.pdf
+└── frontend/
+    ├── index.html
+    ├── experience.css
+    ├── experience.js
+    └── assets/
+        ├── GEAR8.ttf
+        ├── autonomous.png
+        ├── favicon.svg
+        ├── football.png
+        ├── guidelines.pdf
+        ├── rulebook_1.pdf
+        └── rulebook_2.pdf
 ```
 
----
+## Frontend
 
-## Local Development
+Built with static HTML, CSS, and JavaScript, featuring chapter navigation (`01 · Mission` through `06 · Contact`), responsive layouts across mobile, tall portrait, and desktop viewports, and quick access to guidelines and rulebook documents.
 
-Because this is a zero-build static web application, no bundler or package installation is required.
+In `frontend/experience.js`, the backend base URL is configured via:
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/Hue256/RoboVerse.git
-   cd RoboVerse
-   ```
+```js
+const BACKEND_URL = "[http://127.0.0.1:8000](http://127.0.0.1:8000)";
+```
 
-2. **Run locally:**
-   Open `index.html` directly in your browser, or serve the directory with any lightweight local HTTP server:
-   ```bash
-   # Using Python
-   python -m http.server 5500
+### Local Frontend Preview
 
-   # Or using VS Code Live Server
-   # Right-click index.html -> "Open with Live Server"
-   ```
-   Then visit `http://localhost:5500`.
+Serve the `frontend/` directory over HTTP:
 
----
+```bash
+python -m http.server 3000 --directory frontend
+```
 
-## Deployment
+Open `http://localhost:3000`.
 
-Production deployments are automatically handled by **Vercel** from the `main` branch whenever changes are pushed to `origin/main`.
+## Backend
+
+A Python FastAPI service (`backend/server.py`) running on port `8000`.
+
+### Local Backend Setup
+
+```bash
+cd backend
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn server:app --reload --host 127.0.0.1 --port 8000
+```
+
+## Deployment (Vercel)
+
+1. In the Vercel project settings, set **Root Directory** to `frontend`.
+2. Keep **Framework Preset** as **Other** (static files) and redeploy `main`.
+3. When hosting `backend/` publicly, update `BACKEND_URL` in `frontend/experience.js` and configure backend CORS to allow your Vercel domain.
