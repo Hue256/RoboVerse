@@ -42,7 +42,7 @@ Because this is a zero-build static web application, no bundler or package insta
 
 1. **Clone the repository:**
    ```bash
-   git clone [https://github.com/Hue256/RoboVerse.git](https://github.com/Hue256/RoboVerse.git)
+   git clone https://github.com/Hue256/RoboVerse.git
    cd RoboVerse
    ```
 
