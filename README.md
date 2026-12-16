@@ -1,6 +1,6 @@
 # MISSION AIRA A27 — Aditya RoboVerse
 
-Official event web portal for **MISSION AIRA A27** by **Aditya RoboVerse** (Department of Artificial Intelligence, Aditya University), scheduled for **January 23, 2027**.
+Official event web portal for **MISSION AIRA A27** by **Aditya RoboVerse** (Department of Artificial Intelligence, Aditya Degree College, Kakinada), scheduled for **January 23, 2027**.
 
 Live Portal: **[mission-aira-a27.vercel.app](https://mission-aira-a27.vercel.app/)**
 
