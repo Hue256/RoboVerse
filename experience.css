@@ -1684,3 +1684,29 @@ html, body { max-width: 100%; overflow-x: clip; }
     padding: 8px 10px;
   }
 }
+.reg-frozen,
+.reg-frozen:hover,
+.reg-frozen:focus,
+.reg-frozen:focus-visible,
+.reg-frozen:active,
+.story-pill.reg-frozen,
+.story-pill.primary.reg-frozen,
+.story-pill.primary.reg-frozen:hover,
+.story-pill.primary.reg-frozen:focus,
+.story-pill.primary.reg-frozen:active,
+.hud-btn-primary.reg-frozen,
+.hud-btn-primary.reg-frozen:hover,
+.cta-pill.reg-frozen,
+.cta-pill.reg-frozen:hover,
+button.reg-frozen:disabled,
+button.reg-frozen:disabled:hover {
+  opacity: 0.62 !important;
+  background: rgba(12, 18, 34, 0.84) !important;
+  color: rgba(244, 239, 233, 0.62) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  box-shadow: none !important;
+  transform: none !important;
+  filter: none !important;
+  cursor: not-allowed !important;
+  pointer-events: none !important;
+}

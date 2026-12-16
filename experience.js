@@ -974,7 +974,13 @@ const CONTACT_DIRECTORY = [
         el.rel = 'noopener noreferrer';
       } else {
         el.type = 'button';
-        el.addEventListener('click', () => window.__missionAction(act.action, act.cat));
+        if (act.action === 'register') {
+          el.disabled = true;
+          el.setAttribute('aria-disabled', 'true');
+          el.classList.add('reg-frozen');
+        } else {
+          el.addEventListener('click', () => window.__missionAction(act.action, act.cat));
+        }
       }
       storyActions.appendChild(el);
     }
@@ -2348,7 +2354,7 @@ const CONTACT_DIRECTORY = [
     else if (action === 'intel') openModal('intel');
     else if (action === 'desk') { Object.values(backdrops).forEach(b => { if (b) b.hidden = true; }); document.body.style.overflow = ''; window.__astral?.warpToChapter(5); }
     else if (action === 'verify') { openModal('verify'); }
-    else if (action === 'register') { openRegistration(arg || ''); }
+    else if (action === 'register') { return; }
   };
 
   document.querySelectorAll('[data-action]').forEach(el => {
@@ -2357,7 +2363,8 @@ const CONTACT_DIRECTORY = [
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); window.__missionAction(el.dataset.action); }
     });
   });
-  document.getElementById('headerRegisterBtn').addEventListener('click', () => openRegistration());
+  const _hdrReg = document.getElementById('headerRegisterBtn'); if (_hdrReg) { _hdrReg.disabled = true; _hdrReg.setAttribute('aria-disabled', 'true'); _hdrReg.classList.add('reg-frozen'); }
+  document.querySelectorAll('button[data-action="register"]').forEach(el => { el.disabled = true; el.setAttribute('aria-disabled', 'true'); el.classList.add('reg-frozen'); });
   document.getElementById('menuBtn')?.addEventListener('click', () => openModal('command'));
   document.getElementById('mobileIndexBtn').addEventListener('click', () => openModal('command'));
 
