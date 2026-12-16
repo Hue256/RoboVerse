@@ -36,7 +36,7 @@ Built with static HTML, CSS, and JavaScript, featuring chapter navigation (`01 Â
 In `frontend/experience.js`, the backend base URL is configured via:
 
 ```js
-const BACKEND_URL = "[http://127.0.0.1:8000](http://127.0.0.1:8000)";
+const BACKEND_URL = "http://127.0.0.1:8000";
 ```
 
 ### Local Frontend Preview
