@@ -2440,6 +2440,7 @@ function sphereData(n) {
       toast.hidden = true;
       toast.style.setProperty('display', 'none', 'important');
     }
+    document.documentElement.classList.remove('orbit-toast-active');
   };
 
   const ensureHoldToast = () => {
@@ -2447,36 +2448,15 @@ function sphereData(n) {
     if (!toast) {
       toast = document.createElement('div');
       toast.id = 'orbitHoldToast';
+      toast.className = 'orbit-hold-toast';
       toast.setAttribute('role', 'status');
       toast.setAttribute('aria-live', 'polite');
-      toast.style.cssText = [
-        'position:fixed',
-        'left:50%',
-        'bottom:32px',
-        'transform:translateX(-50%)',
-        'z-index:9999',
-        'max-width:min(90vw,540px)',
-        'padding:14px 18px',
-        'border-radius:16px',
-        'background:rgba(7,10,22,0.72)',
-        'border:1px solid rgba(56,189,248,0.28)',
-        '-webkit-backdrop-filter:blur(8px)',
-        'backdrop-filter:blur(8px)',
-        'color:rgba(244,239,233,0.92)',
-        'font-family:"JetBrains Mono",ui-monospace,monospace',
-        'font-size:11.5px',
-        'font-weight:500',
-        'letter-spacing:0.06em',
-        'line-height:1.55',
-        'text-align:center',
-        'box-shadow:inset 0 1px 0 rgba(255,255,255,0.06),0 12px 30px rgba(3,5,12,0.45)',
-        'pointer-events:none'
-      ].join(';');
       document.body.appendChild(toast);
     }
     toast.textContent = ORBIT_HOLD_MSG;
     toast.hidden = false;
     toast.style.setProperty('display', 'block', 'important');
+    document.documentElement.classList.add('orbit-toast-active');
     return toast;
   };
 
@@ -2523,6 +2503,8 @@ function sphereData(n) {
     window.__syncRegistrationButtons();
     return REGISTRATION_OPEN;
   };
+
+  document.getElementById('commandIndexBtn')?.addEventListener('click', () => openModal('command'));
   document.getElementById('menuBtn')?.addEventListener('click', () => openModal('command'));
   document.getElementById('mobileIndexBtn').addEventListener('click', () => openModal('command'));
 
