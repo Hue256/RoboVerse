@@ -76,7 +76,7 @@ const CATEGORIES = [
     fee: 800,
     cta: 'Register for Galactic Goal',
     image: './assets/football.png',
-    tag: '2v2 · Knockout · Golden Goal',
+    tag: '1v1 · Knockout · Golden Goal',
     prizes: [
       { place: '1st Place · Winner', amount: '₹1,00,000' },
       { place: '2nd Place · Runner-Up', amount: '₹50,000' },
@@ -84,14 +84,14 @@ const CATEGORIES = [
     specs: [
       ['Dimensions', '25×25×25 cm'],
       ['Max Weight', '2.5 kg'],
-      ['Arena', '2v2'],
+      ['Arena', '1v1'],
       ['Match', '2 halves × 3 min'],
     ],
     rules: [
       'Wireless manual or semi-autonomous control.',
       'No trapping the ball for more than 3 seconds.',
       'No destructive weapons or sharp edges.',
-      '2 bots per team in a 2v2 knockout.',
+      '2 bots per team in a 1v1 knockout.',
       'Standard referee foul and golden-goal rules.',
     ],
   },
@@ -852,7 +852,7 @@ function sphereData(n) {
       ],
     },
     {
-      label: 'COMPETITION 02 · 2V2 KNOCKOUT',
+      label: 'COMPETITION 02 · 1v1 KNOCKOUT',
       short: '03 · Galactic Goal',
       title: ['GALACTIC', 'GOAL'],
       subtitleFirst: true,
